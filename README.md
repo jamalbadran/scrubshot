@@ -23,6 +23,7 @@
 - [How to Make Clean Screenshot Mockups in Chrome Without Monthly Subscriptions](https://jamalbadran.github.io/scrubshot/guides/clean-screenshot-mockups-in-chrome-without-subscriptions/)
 - [How to Take Full-Page Screenshots in Chrome Without Duplicate Sticky Headers](https://jamalbadran.github.io/scrubshot/guides/full-page-screenshots-without-sticky-headers/)
 - [How to Hide API Keys, Tokens, and Secrets in Screenshots Before Posting](https://jamalbadran.github.io/scrubshot/guides/how-to-hide-api-keys-in-screenshots/)
+- [How to Redact Payment Keys, Webhook Secrets, and Customer Data in Bug Reports](https://jamalbadran.github.io/scrubshot/guides/redact-stripe-keys-and-webhooks-in-bug-reports/)
 - [Why Standard Blur Isn't Safe for Redacting Text in Screenshots (And What to Use Instead)](https://jamalbadran.github.io/scrubshot/guides/why-gaussian-blur-is-unsafe-for-redacting-screenshots/)
 
 ---

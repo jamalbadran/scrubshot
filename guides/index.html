@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Screenshot Security &amp; Redaction Guides — ScrubShot</title>
+  <meta name="description" content="Practical developer and SaaS guides for hiding API keys, customer emails, and private numbers in screenshots safely." />
+  <link rel="canonical" href="https://jamalbadran.github.io/scrubshot/guides/" />
+  <link rel="icon" type="image/png" href="../assets/icon128.png" />
+  <link rel="alternate" type="application/rss+xml" title="ScrubShot Guides" href="https://jamalbadran.github.io/scrubshot/feed.xml" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="ScrubShot" />
+  <meta property="og:title" content="Screenshot Security &amp; Redaction Guides — ScrubShot" />
+  <meta property="og:description" content="Practical developer and SaaS guides for hiding API keys, customer emails, and private numbers in screenshots safely." />
+  <meta property="og:url" content="https://jamalbadran.github.io/scrubshot/guides/" />
+  <meta property="og:image" content="https://jamalbadran.github.io/scrubshot/assets/og-cover.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Screenshot Security &amp; Redaction Guides — ScrubShot" />
+  <meta name="twitter:description" content="Practical developer and SaaS guides for hiding API keys, customer emails, and private numbers in screenshots safely." />
+  <meta name="twitter:image" content="https://jamalbadran.github.io/scrubshot/assets/og-cover.png" />
+  <meta name="theme-color" content="#070912" />
+  
+  <style>
+:root {
+  --bg: #070912;
+  --bg-elevated: #0d1222;
+  --bg-card: #10172a;
+  --bg-soft: rgba(15, 23, 42, 0.72);
+  --border: rgba(148, 163, 184, 0.16);
+  --border-strong: rgba(148, 163, 184, 0.28);
+  --text: #f1f5f9;
+  --text-muted: #94a3b8;
+  --text-soft: #cbd5e1;
+  --emerald: #10b981;
+  --emerald-bright: #34d399;
+  --emerald-dim: rgba(16, 185, 129, 0.14);
+  --indigo: #6366f1;
+  --indigo-bright: #818cf8;
+  --indigo-dim: rgba(99, 102, 241, 0.16);
+  --amber: #f59e0b;
+  --danger: #f43f5e;
+  --radius: 16px;
+  --radius-sm: 10px;
+  --max-w: 1120px;
+  --shadow: 0 24px 64px rgba(0, 0, 0, 0.45);
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, "Helvetica Neue", Arial, sans-serif;
+  background:
+    radial-gradient(900px 480px at 15% -10%, rgba(99, 102, 241, 0.16), transparent 60%),
+    radial-gradient(800px 420px at 88% -6%, rgba(16, 185, 129, 0.14), transparent 58%),
+    var(--bg);
+  color: var(--text);
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+}
+a { color: inherit; text-decoration: none; }
+img { max-width: 100%; height: auto; display: block; }
+.wrap { max-width: var(--max-w); margin: 0 auto; padding: 0 24px; }
+.narrow { max-width: 780px; margin: 0 auto; padding: 0 24px; }
+
+/* Nav */
+header.nav {
+  position: sticky; top: 0; z-index: 40;
+  background: rgba(7, 9, 18, 0.82);
+  backdrop-filter: blur(14px);
+  border-bottom: 1px solid var(--border);
+}
+.nav-inner {
+  max-width: var(--max-w); margin: 0 auto; padding: 14px 24px;
+  display: flex; align-items: center; justify-content: space-between; gap: 16px;
+}
+.brand {
+  display: inline-flex; align-items: center; gap: 10px;
+  font-weight: 800; font-size: 18px; letter-spacing: -0.02em; color: #fff;
+}
+.brand img { width: 30px; height: 30px; border-radius: 8px; }
+.nav-links { display: flex; align-items: center; gap: 22px; font-size: 14px; color: var(--text-soft); }
+.nav-links a:hover { color: #fff; }
+.nav-cta { display: flex; align-items: center; gap: 10px; }
+
+/* Buttons */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  padding: 11px 18px; border-radius: 10px; font-weight: 600; font-size: 14px;
+  border: 1px solid transparent; cursor: pointer; transition: transform .15s ease, background .15s ease, border-color .15s ease;
+  white-space: nowrap;
+}
+.btn:hover { transform: translateY(-1px); }
+.btn-primary {
+  background: linear-gradient(135deg, #10b981, #059669);
+  color: #04130d; font-weight: 700;
+  box-shadow: 0 8px 26px rgba(16, 185, 129, 0.28);
+}
+.btn-primary:hover { background: linear-gradient(135deg, #34d399, #10b981); }
+.btn-secondary {
+  background: rgba(99, 102, 241, 0.14);
+  border-color: rgba(129, 140, 248, 0.36);
+  color: #e0e7ff;
+}
+.btn-secondary:hover { background: rgba(99, 102, 241, 0.24); }
+.btn-ghost {
+  background: rgba(15, 23, 42, 0.7);
+  border-color: var(--border-strong);
+  color: var(--text-soft);
+}
+.btn-ghost:hover { border-color: rgba(255,255,255,0.35); color: #fff; }
+.btn-sm { padding: 8px 14px; font-size: 13px; border-radius: 8px; }
+.btn-lg { padding: 14px 24px; font-size: 15px; border-radius: 12px; }
+
+/* Pills & Badges */
+.pill {
+  display: inline-flex; align-items: center; gap: 8px;
+  padding: 6px 13px; border-radius: 999px;
+  font-size: 12px; font-weight: 700; letter-spacing: 0.03em;
+  background: var(--emerald-dim); border: 1px solid rgba(52, 211, 153, 0.36);
+  color: #6ee7b7;
+}
+.pill-indigo {
+  background: var(--indigo-dim); border-color: rgba(129, 140, 248, 0.38); color: #c7d2fe;
+}
+.pill-amber {
+  background: rgba(245, 158, 11, 0.12); border-color: rgba(245, 158, 11, 0.38); color: #fcd34d;
+}
+.dot { width: 8px; height: 8px; border-radius: 50%; background: var(--emerald-bright); display: inline-block; }
+
+/* Hero */
+.hero { padding: 68px 0 44px; text-align: center; }
+.hero h1 {
+  font-size: clamp(34px, 5.4vw, 58px);
+  font-weight: 850; line-height: 1.08; letter-spacing: -0.035em;
+  max-width: 820px; margin: 18px auto 18px;
+  background: linear-gradient(180deg, #ffffff 35%, #cbd5e1 100%);
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+}
+.hero p.lead {
+  font-size: clamp(16px, 2vw, 19px); color: var(--text-muted);
+  max-width: 660px; margin: 0 auto 28px;
+}
+.hero-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-bottom: 18px; }
+.hero-meta {
+  display: flex; flex-wrap: wrap; justify-content: center; gap: 18px;
+  font-size: 13px; color: var(--text-muted); margin-top: 8px;
+}
+.hero-meta span { display: inline-flex; align-items: center; gap: 6px; }
+
+/* Interactive Demo Card */
+.demo-shell {
+  margin: 44px auto 0; max-width: 960px;
+  background: linear-gradient(180deg, rgba(16, 23, 42, 0.94), rgba(10, 14, 28, 0.96));
+  border: 1px solid var(--border-strong); border-radius: 20px;
+  padding: 20px; box-shadow: var(--shadow); text-align: left;
+}
+.demo-topbar {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+  gap: 12px; padding-bottom: 16px; border-bottom: 1px solid var(--border);
+  margin-bottom: 18px;
+}
+.demo-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.mode-btn {
+  padding: 7px 12px; border-radius: 8px; border: 1px solid var(--border);
+  background: rgba(15, 23, 42, 0.8); color: var(--text-soft); font-size: 12px; font-weight: 600; cursor: pointer;
+}
+.mode-btn.active { background: var(--indigo-dim); border-color: var(--indigo-bright); color: #fff; }
+.mock-window {
+  background: #0b1020; border: 1px solid rgba(148, 163, 184, 0.22);
+  border-radius: 14px; overflow: hidden;
+}
+.mock-chrome {
+  display: flex; align-items: center; gap: 8px; padding: 10px 14px;
+  background: #131b31; border-bottom: 1px solid var(--border);
+}
+.traffic { width: 10px; height: 10px; border-radius: 50%; display: inline-block; }
+.t-red { background: #ef4444; } .t-yel { background: #f59e0b; } .t-grn { background: #10b981; }
+.mock-url {
+  margin-left: 10px; font-size: 12px; color: var(--text-muted);
+  background: rgba(7, 9, 18, 0.6); padding: 3px 12px; border-radius: 6px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+.mock-body {
+  padding: 20px; display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px;
+}
+.mock-card {
+  background: rgba(15, 23, 42, 0.85); border: 1px solid var(--border);
+  border-radius: 12px; padding: 14px 16px;
+}
+.mock-label { font-size: 11px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--text-muted); margin-bottom: 6px; }
+.mock-val {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 13px; color: #e2e8f0; word-break: break-all; display: inline-block;
+  padding: 2px 6px; border-radius: 5px; transition: all .2s ease;
+}
+.secret-tag {
+  display: inline-block; margin-left: 6px; font-size: 10px; font-weight: 700;
+  color: #fda4af; background: rgba(244, 63, 94, 0.14); border: 1px solid rgba(244, 63, 94, 0.3);
+  padding: 1px 6px; border-radius: 4px; vertical-align: middle;
+}
+.redacted-blackout {
+  background: #020617 !important; color: transparent !important;
+  user-select: none; box-shadow: inset 0 0 0 1px rgba(148,163,184,0.22);
+}
+.redacted-frosted {
+  background: linear-gradient(135deg, rgba(148,163,184,0.34), rgba(99,102,241,0.28)) !important;
+  color: transparent !important; text-shadow: 0 0 11px rgba(226,232,240,0.85);
+  user-select: none;
+}
+.redacted-mosaic {
+  background: repeating-conic-gradient(#1e293b 0% 25%, #334155 0% 50%) 50% / 10px 10px !important;
+  color: transparent !important; user-select: none;
+}
+.demo-status {
+  margin-top: 14px; font-size: 13px; color: var(--text-muted);
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;
+}
+
+/* Sections */
+section.block { padding: 64px 0; }
+.section-head { text-align: center; max-width: 680px; margin: 0 auto 38px; }
+.section-head h2 {
+  font-size: clamp(26px, 3.6vw, 38px); font-weight: 800; letter-spacing: -0.025em;
+  margin-top: 10px; margin-bottom: 10px; color: #fff;
+}
+.section-head p { color: var(--text-muted); font-size: 16px; }
+
+/* Grids & Cards */
+.grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 18px; }
+.grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 22px; }
+.card {
+  background: var(--bg-card); border: 1px solid var(--border);
+  border-radius: var(--radius); padding: 24px;
+  transition: border-color .15s ease, transform .15s ease;
+}
+.card:hover { border-color: var(--border-strong); }
+.card h3 { font-size: 18px; font-weight: 700; margin-bottom: 8px; color: #fff; }
+.card p { font-size: 14.5px; color: var(--text-muted); }
+.icon-box {
+  width: 40px; height: 40px; border-radius: 10px;
+  display: inline-flex; align-items: center; justify-content: center;
+  background: var(--indigo-dim); border: 1px solid rgba(129,140,248,0.3);
+  font-size: 19px; margin-bottom: 14px;
+}
+
+/* Gallery */
+.shot-card {
+  background: var(--bg-card); border: 1px solid var(--border);
+  border-radius: var(--radius); overflow: hidden;
+}
+.shot-card img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; border-bottom: 1px solid var(--border); }
+.shot-caption { padding: 14px 18px; }
+.shot-caption strong { display: block; font-size: 15px; color: #fff; margin-bottom: 3px; }
+.shot-caption span { font-size: 13px; color: var(--text-muted); }
+
+/* Pricing */
+.pricing-card {
+  background: var(--bg-card); border: 1px solid var(--border);
+  border-radius: 20px; padding: 30px; display: flex; flex-direction: column;
+}
+.pricing-card.featured {
+  border-color: rgba(16, 185, 129, 0.55);
+  background: linear-gradient(180deg, rgba(16, 185, 129, 0.08), rgba(16, 23, 42, 0.96) 45%);
+  box-shadow: 0 20px 60px rgba(16, 185, 129, 0.12);
+}
+.price-num { font-size: 40px; font-weight: 850; letter-spacing: -0.03em; margin: 12px 0 4px; color: #fff; }
+.price-sub { font-size: 13px; color: var(--text-muted); margin-bottom: 18px; }
+.check-list { list-style: none; display: grid; gap: 10px; margin-bottom: 24px; font-size: 14.5px; color: var(--text-soft); flex: 1; }
+.check-list li { display: flex; align-items: flex-start; gap: 9px; }
+.check-list li::before { content: "✓"; color: var(--emerald-bright); font-weight: 800; flex-shrink: 0; }
+
+/* Maker note & Callouts */
+.callout {
+  background: linear-gradient(135deg, rgba(99, 102, 241, 0.12), rgba(16, 185, 129, 0.08));
+  border: 1px solid var(--border-strong); border-radius: 20px;
+  padding: 28px 30px;
+}
+.callout h3 { font-size: 20px; margin-bottom: 8px; color: #fff; }
+.callout p { color: var(--text-soft); font-size: 15.5px; }
+
+/* Guides & Prose */
+.guide-card {
+  background: var(--bg-card); border: 1px solid var(--border);
+  border-radius: var(--radius); padding: 22px; display: flex; flex-direction: column; gap: 10px;
+  transition: border-color .15s ease, transform .15s ease;
+}
+.guide-card:hover { border-color: var(--emerald); transform: translateY(-2px); }
+.guide-meta { font-size: 12px; color: var(--text-muted); display: flex; align-items: center; gap: 10px; }
+.guide-card h3 { font-size: 17px; line-height: 1.35; color: #fff; }
+.guide-card p { font-size: 14px; color: var(--text-muted); flex: 1; }
+.guide-link { font-size: 13px; font-weight: 700; color: var(--emerald-bright); }
+
+article.prose { padding: 48px 0 64px; }
+.breadcrumb { font-size: 13px; color: var(--text-muted); margin-bottom: 18px; display: flex; flex-wrap: wrap; gap: 8px; }
+.breadcrumb a:hover { color: #fff; }
+article.prose h1 { font-size: clamp(28px, 4.2vw, 42px); line-height: 1.15; letter-spacing: -0.025em; margin: 14px 0 14px; color: #fff; }
+article.prose .article-lead { font-size: 18px; color: var(--text-soft); margin-bottom: 24px; }
+article.prose h2 { font-size: 22px; font-weight: 750; color: #fff; margin: 34px 0 12px; letter-spacing: -0.015em; }
+article.prose p { color: var(--text-soft); font-size: 16px; margin-bottom: 14px; }
+article.prose ul { padding-left: 22px; margin-bottom: 16px; display: grid; gap: 8px; color: var(--text-soft); }
+article.prose li { font-size: 15.5px; }
+
+/* FAQ */
+.faq-list { display: grid; gap: 12px; max-width: 820px; margin: 0 auto; }
+details.faq {
+  background: var(--bg-card); border: 1px solid var(--border);
+  border-radius: 12px; padding: 16px 20px;
+}
+details.faq summary {
+  font-weight: 700; font-size: 15.5px; color: #fff; cursor: pointer; list-style: none;
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+}
+details.faq summary::after { content: "+"; color: var(--emerald-bright); font-size: 18px; font-weight: 700; }
+details.faq[open] summary::after { content: "−"; }
+details.faq p { margin-top: 10px; font-size: 14.5px; color: var(--text-muted); }
+
+/* Footer */
+footer.site-footer {
+  border-top: 1px solid var(--border);
+  padding: 40px 0 48px; margin-top: 48px; color: var(--text-muted); font-size: 13.5px;
+}
+.footer-grid {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px;
+}
+.footer-links { display: flex; flex-wrap: wrap; gap: 18px; }
+.footer-links a:hover { color: #fff; }
+
+@media (max-width: 720px) {
+  .nav-links { display: none; }
+  .hero { padding-top: 42px; }
+  .demo-shell { padding: 14px; }
+}
+</style>
+</head>
+<body>
+  <header class="nav">
+    <div class="nav-inner">
+      <a class="brand" href="../">
+        <img src="../assets/icon128.png" alt="ScrubShot icon" width="30" height="30" />
+        <span>ScrubShot</span>
+      </a>
+      <nav class="nav-links" aria-label="Main navigation">
+        <a href="../#demo">Live Demo</a>
+        <a href="../#features">Features</a>
+        <a href="../#pricing">Pricing</a>
+        <a href="../tools/screenshot-secret-redactor/">Free Redactor Tool</a>
+        <a href="../guides/">Guides</a>
+      </nav>
+      <div class="nav-cta">
+        <a class="btn btn-secondary btn-sm" href="https://badran40.gumroad.com/l/axwdd" target="_blank" rel="noopener">Pro · $19 Once</a>
+        <a class="btn btn-primary btn-sm" href="../tools/screenshot-secret-redactor/">Try Free Local Redactor →</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    
+    <section class="block" style="padding-top:46px;">
+      <div class="wrap">
+        <div class="breadcrumb"><a href="../">ScrubShot</a> <span>/</span> <span>Guides</span></div>
+        <span class="pill pill-indigo">Security &amp; Screenshot Playbooks</span>
+        <h1 style="font-size:clamp(30px,4vw,44px);font-weight:850;letter-spacing:-0.03em;margin:14px 0 12px;color:#fff;">
+          ScrubShot Guides
+        </h1>
+        <p style="color:var(--text-muted);max-width:680px;margin-bottom:34px;font-size:16px;">
+          Practical guides on redacting API keys, hiding customer PII, taking clean full-page captures, and making sharp product screenshots without leaking secrets.
+        </p>
+        <div class="grid-3">
+          
+    <a class="guide-card" href="blur-customer-emails-in-saas-screenshots/">
+      <div class="guide-meta">
+        <span>Indie Makers &amp; Social</span>
+        <span>·</span>
+        <span>2026-12-20</span>
+        <span>·</span>
+        <span>4 min read</span>
+      </div>
+      <h3>How to Blur Customer Emails and Revenue Numbers in SaaS Dashboard Screenshots</h3>
+      <p>Real dashboards build trust way faster than fake mockups — as long as you don&#39;t expose real customer emails, phone numbers, or private payouts in the process.</p>
+      <span class="guide-link">Read guide →</span>
+    </a>
+    <a class="guide-card" href="clean-screenshot-mockups-in-chrome-without-subscriptions/">
+      <div class="guide-meta">
+        <span>Mockups &amp; Export</span>
+        <span>·</span>
+        <span>2026-12-20</span>
+        <span>·</span>
+        <span>4 min read</span>
+      </div>
+      <h3>How to Make Clean Screenshot Mockups in Chrome Without Monthly Subscriptions</h3>
+      <p>You shouldn&#39;t need a $60–$120/year subscription — or a specific operating system — just to redact an email, add a clean frame, and post a crisp screenshot.</p>
+      <span class="guide-link">Read guide →</span>
+    </a>
+    <a class="guide-card" href="full-page-screenshots-without-sticky-headers/">
+      <div class="guide-meta">
+        <span>Chrome Workflow</span>
+        <span>·</span>
+        <span>2026-12-20</span>
+        <span>·</span>
+        <span>4 min read</span>
+      </div>
+      <h3>How to Take Full-Page Screenshots in Chrome Without Duplicate Sticky Headers</h3>
+      <p>Most full-page capture tools stitch scrolling frames blindly — stamping the site&#39;s sticky navbar across the image five times. Here is why it happens and how to avoid it.</p>
+      <span class="guide-link">Read guide →</span>
+    </a>
+    <a class="guide-card" href="how-to-hide-api-keys-in-screenshots/">
+      <div class="guide-meta">
+        <span>Security &amp; Redaction</span>
+        <span>·</span>
+        <span>2026-12-20</span>
+        <span>·</span>
+        <span>5 min read</span>
+      </div>
+      <h3>How to Hide API Keys, Tokens, and Secrets in Screenshots Before Posting</h3>
+      <p>Most leaked keys don&#39;t come from hacked servers — they hide in the corner of a dashboard shot posted to X, a bug report, or a quick help-doc screengrab.</p>
+      <span class="guide-link">Read guide →</span>
+    </a>
+    <a class="guide-card" href="why-gaussian-blur-is-unsafe-for-redacting-screenshots/">
+      <div class="guide-meta">
+        <span>Security &amp; Redaction</span>
+        <span>·</span>
+        <span>2026-12-20</span>
+        <span>·</span>
+        <span>4 min read</span>
+      </div>
+      <h3>Why Standard Blur Isn&#39;t Safe for Redacting Text in Screenshots (And What to Use Instead)</h3>
+      <p>Blurring text feels safe until you learn how easily fixed-width fonts and predictable characters can be recovered from blurred pixels.</p>
+      <span class="guide-link">Read guide →</span>
+    </a>
+        </div>
+      </div>
+    </section>
+  
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-grid">
+      <div>
+        <strong style="color:#fff;">ScrubShot</strong> — 100% local screenshot redaction &amp; mockup studio for Chrome, Brave, Edge &amp; Arc.
+      </div>
+      <div class="footer-links">
+        <a href="../tools/screenshot-secret-redactor/">Free Local Redactor</a>
+        <a href="../guides/">Guides</a>
+        <a href="../feed.xml">RSS</a>
+        <a href="https://jamalbadran.github.io/scrubshot-privacy/" target="_blank" rel="noopener">Privacy Policy</a>
+        <a href="https://badran40.gumroad.com/l/axwdd" target="_blank" rel="noopener">Pro ($19 Lifetime)</a>
+        <a href="mailto:jamalbadran.ee@gmail.com">Support</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

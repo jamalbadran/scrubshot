@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0">
+  <channel>
+    <title>ScrubShot — Screenshot Security &amp; Mockup Guides</title>
+    <link>https://jamalbadran.github.io/scrubshot/</link>
+    <description>Hide API keys &amp; customer emails in one click, then turn the screenshot into a clean mockup. 100% local in Chrome, $19 once.</description>
+    <language>en-us</language>
+    <item>
+      <title>How to Blur Customer Emails and Revenue Numbers in SaaS Dashboard Screenshots</title>
+      <link>https://jamalbadran.github.io/scrubshot/guides/blur-customer-emails-in-saas-screenshots/</link>
+      <guid isPermaLink="true">https://jamalbadran.github.io/scrubshot/guides/blur-customer-emails-in-saas-screenshots/</guid>
+      <pubDate>Sun, 20 Dec 2026 09:30:00 GMT</pubDate>
+      <description>Share real product updates, bug fixes, and milestone screenshots on X, LinkedIn, and Product Hunt without exposing real customer emails, invoices, or private numbers.</description>
+    </item>
+    <item>
+      <title>How to Make Clean Screenshot Mockups in Chrome Without Monthly Subscriptions</title>
+      <link>https://jamalbadran.github.io/scrubshot/guides/clean-screenshot-mockups-in-chrome-without-subscriptions/</link>
+      <guid isPermaLink="true">https://jamalbadran.github.io/scrubshot/guides/clean-screenshot-mockups-in-chrome-without-subscriptions/</guid>
+      <pubDate>Sun, 20 Dec 2026 09:30:00 GMT</pubDate>
+      <description>Turn raw browser screenshots into sharp, framed mockups with arrows, step badges, spotlight focus, and local redaction — on Windows, macOS, or Linux, with zero recurring fees.</description>
+    </item>
+    <item>
+      <title>How to Take Full-Page Screenshots in Chrome Without Duplicate Sticky Headers</title>
+      <link>https://jamalbadran.github.io/scrubshot/guides/full-page-screenshots-without-sticky-headers/</link>
+      <guid isPermaLink="true">https://jamalbadran.github.io/scrubshot/guides/full-page-screenshots-without-sticky-headers/</guid>
+      <pubDate>Sun, 20 Dec 2026 09:30:00 GMT</pubDate>
+      <description>Fix the #1 annoyance with scrolling full-page screenshots in Chrome: floating navbars, sticky chat bubbles, and fixed banners repeating down the middle of your image.</description>
+    </item>
+    <item>
+      <title>How to Hide API Keys, Tokens, and Secrets in Screenshots Before Posting</title>
+      <link>https://jamalbadran.github.io/scrubshot/guides/how-to-hide-api-keys-in-screenshots/</link>
+      <guid isPermaLink="true">https://jamalbadran.github.io/scrubshot/guides/how-to-hide-api-keys-in-screenshots/</guid>
+      <pubDate>Sun, 20 Dec 2026 09:30:00 GMT</pubDate>
+      <description>A practical developer checklist for catching Stripe keys, GitHub tokens, AWS credentials, JWTs, and customer emails in screenshots before sharing them on X, GitHub, or docs.</description>
+    </item>
+    <item>
+      <title>Why Standard Blur Isn&apos;t Safe for Redacting Text in Screenshots (And What to Use Instead)</title>
+      <link>https://jamalbadran.github.io/scrubshot/guides/why-gaussian-blur-is-unsafe-for-redacting-screenshots/</link>
+      <guid isPermaLink="true">https://jamalbadran.github.io/scrubshot/guides/why-gaussian-blur-is-unsafe-for-redacting-screenshots/</guid>
+      <pubDate>Sun, 20 Dec 2026 09:30:00 GMT</pubDate>
+      <description>Learn why light Gaussian blur and small-block pixelation can leak monospace text like API keys and emails, and how flattened blackout or heavy conceal keeps screenshots safe.</description>
+    </item>
+  </channel>
+</rss>

@@ -320,7 +320,7 @@ footer.site-footer { border-top: 1px solid var(--border); padding: 38px 0 46px; 
         <a href="../../../ko/#features">기능</a>
         <a href="../../../ko/#pricing">가격</a>
         <a href="../../../ko/tools/screenshot-secret-redactor/">무료 도구</a>
-        <a href="../../../guides/">가이드</a>
+        <a href="../../../ko/guides/">가이드</a>
       </nav>
       <div class="nav-right">
         <div class="lang-bar" aria-label="Language"><a href="../../../tools/screenshot-secret-redactor/" title="English">EN</a><a href="../../../de/tools/screenshot-secret-redactor/" title="Deutsch">DE</a><a href="../../../fr/tools/screenshot-secret-redactor/" title="Français">FR</a><a href="../../../es/tools/screenshot-secret-redactor/" title="Español">ES</a><a href="../../../ja/tools/screenshot-secret-redactor/" title="日本語">JA</a><a href="../../../nl/tools/screenshot-secret-redactor/" title="Nederlands">NL</a><a href="../../../ko/tools/screenshot-secret-redactor/" title="한국어" class="active">KO</a></div>
@@ -371,7 +371,7 @@ footer.site-footer { border-top: 1px solid var(--border); padding: 38px 0 46px; 
               <strong style="color:#fff;display:block;margin-bottom:8px;font-size:16px;">Ctrl+V로 붙여넣거나 이미지를 드래그하거나 &#39;샘플 대시보드 불러오기&#39;를 누르세요</strong>
               <span style="font-size:13.5px;">민감한 영역을 드래그하면 가리기 처리가 PNG 픽셀에 바로 병합됩니다.</span>
             </div>
-            <canvas id="redact-canvas" style="display:none;max-width:100%;height:auto;cursor:crosshair;border-radius:8px;box-shadow:0 16px 40px rgba(0,0,0,0.5);"></canvas>
+            <canvas id="redact-canvas" style="display:none;max-width:100%;height:auto;cursor:crosshair;touch-action:none;border-radius:8px;box-shadow:0 16px 40px rgba(0,0,0,0.5);"></canvas>
           </div>
           <div id="tool-status" style="margin-top:10px;font-size:13px;color:var(--text-muted);">
             로컬 모드 작동 중. 이미지는 이 브라우저 탭 밖으로 전송되지 않습니다.
@@ -545,24 +545,26 @@ footer.site-footer { border-top: 1px solid var(--border); padding: 38px 0 46px; 
           };
         }
 
-        canvas.addEventListener('mousedown', function (e) {
+        var rtStrings = {"applied":"{n}개 영역을 로컬에서 가렸습니다.","copied":"PNG를 클립보드에 복사했습니다.","copyFail":"클립보드가 차단되었습니다. PNG 저장을 사용해 주세요."};
+        canvas.addEventListener('pointerdown', function (e) {
           if (!hasImage) return;
+          if (canvas.setPointerCapture) { try { canvas.setPointerCapture(e.pointerId); } catch (_) {} }
           dragging = true;
           startPt = getCanvasPoint(e);
           currentRect = { x: startPt.x, y: startPt.y, w: 0, h: 0, mode: toolMode };
         });
-        window.addEventListener('mousemove', function (e) {
+        window.addEventListener('pointermove', function (e) {
           if (!dragging || !startPt) return;
           var pt = getCanvasPoint(e);
           currentRect = { x: Math.min(startPt.x, pt.x), y: Math.min(startPt.y, pt.y), w: Math.abs(pt.x - startPt.x), h: Math.abs(pt.y - startPt.y), mode: toolMode };
           redraw();
         });
-        window.addEventListener('mouseup', function () {
+        window.addEventListener('pointerup', function () {
           if (!dragging) return;
           dragging = false;
           if (currentRect && currentRect.w > 4 && currentRect.h > 4) {
             boxes.push(currentRect);
-            setStatus(boxes.length + ' box(es) applied locally.');
+            setStatus(rtStrings.applied.replace('{n}', String(boxes.length)));
           }
           currentRect = null;
           redraw();
@@ -599,11 +601,12 @@ footer.site-footer { border-top: 1px solid var(--border); padding: 38px 0 46px; 
           a.click();
         });
         document.getElementById('copy-btn').addEventListener('click', function () {
-          if (!hasImage || !navigator.clipboard || !window.ClipboardItem) return;
+          if (!hasImage) return;
+          if (!navigator.clipboard || !window.ClipboardItem) { setStatus(rtStrings.copyFail); return; }
           canvas.toBlob(function (blob) {
             navigator.clipboard.write([new ClipboardItem({ 'image/png': blob })]).then(function () {
-              setStatus('PNG copied to clipboard.');
-            }).catch(function () {});
+              setStatus(rtStrings.copied);
+            }).catch(function () { setStatus(rtStrings.copyFail); });
           }, 'image/png');
         });
       })();
@@ -618,7 +621,7 @@ footer.site-footer { border-top: 1px solid var(--border); padding: 38px 0 46px; 
       </div>
       <div class="footer-links">
         <a href="../../../ko/tools/screenshot-secret-redactor/">무료 가리기 도구</a>
-        <a href="../../../guides/">가이드</a>
+        <a href="../../../ko/guides/">가이드</a>
         <a href="../../../feed.xml">RSS</a>
         <a href="https://jamalbadran.github.io/scrubshot-privacy/" target="_blank" rel="noopener">개인정보처리방침</a>
         <a href="https://badran40.gumroad.com/l/axwdd" target="_blank" rel="noopener">Pro ($19 1회)</a>

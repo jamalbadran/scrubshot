@@ -31,6 +31,14 @@
     <loc>https://jamalbadran.github.io/scrubshot/guides/</loc>
     <lastmod>2026-12-20</lastmod>
     <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://jamalbadran.github.io/scrubshot/guides/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://jamalbadran.github.io/scrubshot/de/guides/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://jamalbadran.github.io/scrubshot/fr/guides/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://jamalbadran.github.io/scrubshot/es/guides/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://jamalbadran.github.io/scrubshot/ja/guides/"/>
+    <xhtml:link rel="alternate" hreflang="nl" href="https://jamalbadran.github.io/scrubshot/nl/guides/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://jamalbadran.github.io/scrubshot/ko/guides/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://jamalbadran.github.io/scrubshot/guides/"/>
   </url>
   <url>
     <loc>https://jamalbadran.github.io/scrubshot/de/</loc>
@@ -62,6 +70,14 @@
     <loc>https://jamalbadran.github.io/scrubshot/de/guides/</loc>
     <lastmod>2026-12-20</lastmod>
     <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://jamalbadran.github.io/scrubshot/guides/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://jamalbadran.github.io/scrubshot/de/guides/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://jamalbadran.github.io/scrubshot/fr/guides/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://jamalbadran.github.io/scrubshot/es/guides/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://jamalbadran.github.io/scrubshot/ja/guides/"/>
+    <xhtml:link rel="alternate" hreflang="nl" href="https://jamalbadran.github.io/scrubshot/nl/guides/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://jamalbadran.github.io/scrubshot/ko/guides/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://jamalbadran.github.io/scrubshot/guides/"/>
   </url>
   <url>
     <loc>https://jamalbadran.github.io/scrubshot/fr/</loc>
@@ -93,6 +109,14 @@
     <loc>https://jamalbadran.github.io/scrubshot/fr/guides/</loc>
     <lastmod>2026-12-20</lastmod>
     <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://jamalbadran.github.io/scrubshot/guides/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://jamalbadran.github.io/scrubshot/de/guides/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://jamalbadran.github.io/scrubshot/fr/guides/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://jamalbadran.github.io/scrubshot/es/guides/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://jamalbadran.github.io/scrubshot/ja/guides/"/>
+    <xhtml:link rel="alternate" hreflang="nl" href="https://jamalbadran.github.io/scrubshot/nl/guides/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://jamalbadran.github.io/scrubshot/ko/guides/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://jamalbadran.github.io/scrubshot/guides/"/>
   </url>
   <url>
     <loc>https://jamalbadran.github.io/scrubshot/es/</loc>
@@ -119,6 +143,19 @@
     <xhtml:link rel="alternate" hreflang="nl" href="https://jamalbadran.github.io/scrubshot/nl/tools/screenshot-secret-redactor/"/>
     <xhtml:link rel="alternate" hreflang="ko" href="https://jamalbadran.github.io/scrubshot/ko/tools/screenshot-secret-redactor/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://jamalbadran.github.io/scrubshot/tools/screenshot-secret-redactor/"/>
+  </url>
+  <url>
+    <loc>https://jamalbadran.github.io/scrubshot/es/guides/</loc>
+    <lastmod>2026-12-20</lastmod>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://jamalbadran.github.io/scrubshot/guides/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://jamalbadran.github.io/scrubshot/de/guides/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://jamalbadran.github.io/scrubshot/fr/guides/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://jamalbadran.github.io/scrubshot/es/guides/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://jamalbadran.github.io/scrubshot/ja/guides/"/>
+    <xhtml:link rel="alternate" hreflang="nl" href="https://jamalbadran.github.io/scrubshot/nl/guides/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://jamalbadran.github.io/scrubshot/ko/guides/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://jamalbadran.github.io/scrubshot/guides/"/>
   </url>
   <url>
     <loc>https://jamalbadran.github.io/scrubshot/ja/</loc>
@@ -150,6 +187,14 @@
     <loc>https://jamalbadran.github.io/scrubshot/ja/guides/</loc>
     <lastmod>2026-12-20</lastmod>
     <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://jamalbadran.github.io/scrubshot/guides/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://jamalbadran.github.io/scrubshot/de/guides/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://jamalbadran.github.io/scrubshot/fr/guides/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://jamalbadran.github.io/scrubshot/es/guides/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://jamalbadran.github.io/scrubshot/ja/guides/"/>
+    <xhtml:link rel="alternate" hreflang="nl" href="https://jamalbadran.github.io/scrubshot/nl/guides/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://jamalbadran.github.io/scrubshot/ko/guides/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://jamalbadran.github.io/scrubshot/guides/"/>
   </url>
   <url>
     <loc>https://jamalbadran.github.io/scrubshot/nl/</loc>
@@ -178,6 +223,19 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://jamalbadran.github.io/scrubshot/tools/screenshot-secret-redactor/"/>
   </url>
   <url>
+    <loc>https://jamalbadran.github.io/scrubshot/nl/guides/</loc>
+    <lastmod>2026-12-20</lastmod>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://jamalbadran.github.io/scrubshot/guides/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://jamalbadran.github.io/scrubshot/de/guides/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://jamalbadran.github.io/scrubshot/fr/guides/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://jamalbadran.github.io/scrubshot/es/guides/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://jamalbadran.github.io/scrubshot/ja/guides/"/>
+    <xhtml:link rel="alternate" hreflang="nl" href="https://jamalbadran.github.io/scrubshot/nl/guides/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://jamalbadran.github.io/scrubshot/ko/guides/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://jamalbadran.github.io/scrubshot/guides/"/>
+  </url>
+  <url>
     <loc>https://jamalbadran.github.io/scrubshot/ko/</loc>
     <lastmod>2026-12-20</lastmod>
     <priority>0.95</priority>
@@ -204,6 +262,19 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://jamalbadran.github.io/scrubshot/tools/screenshot-secret-redactor/"/>
   </url>
   <url>
+    <loc>https://jamalbadran.github.io/scrubshot/ko/guides/</loc>
+    <lastmod>2026-12-20</lastmod>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://jamalbadran.github.io/scrubshot/guides/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://jamalbadran.github.io/scrubshot/de/guides/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://jamalbadran.github.io/scrubshot/fr/guides/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://jamalbadran.github.io/scrubshot/es/guides/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://jamalbadran.github.io/scrubshot/ja/guides/"/>
+    <xhtml:link rel="alternate" hreflang="nl" href="https://jamalbadran.github.io/scrubshot/nl/guides/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://jamalbadran.github.io/scrubshot/ko/guides/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://jamalbadran.github.io/scrubshot/guides/"/>
+  </url>
+  <url>
     <loc>https://jamalbadran.github.io/scrubshot/de/guides/api-schluessel-in-screenshots-sicher-schwaerzen/</loc>
     <lastmod>2026-12-20</lastmod>
     <priority>0.8</priority>
@@ -224,6 +295,11 @@
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://jamalbadran.github.io/scrubshot/nl/guides/gevoelige-gegevens-en-api-keys-verbergen-in-screenshots/</loc>
+    <lastmod>2026-12-20</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://jamalbadran.github.io/scrubshot/guides/how-to-hide-api-keys-in-screenshots/</loc>
     <lastmod>2026-12-20</lastmod>
     <priority>0.8</priority>
@@ -234,7 +310,17 @@
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://jamalbadran.github.io/scrubshot/es/guides/ocultar-claves-api-y-correos-en-capturas-chrome/</loc>
+    <lastmod>2026-12-20</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://jamalbadran.github.io/scrubshot/guides/redact-stripe-keys-and-webhooks-in-bug-reports/</loc>
+    <lastmod>2026-12-20</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://jamalbadran.github.io/scrubshot/ko/guides/screenshot-api-key-email-local-redaction-chrome/</loc>
     <lastmod>2026-12-20</lastmod>
     <priority>0.8</priority>
   </url>

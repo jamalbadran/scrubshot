@@ -34,6 +34,13 @@
       <description>Stop floating navbars, sticky chat bubbles, and fixed banners from repeating down the middle of your full-page Chrome screenshots.</description>
     </item>
     <item>
+      <title>Gevoelige gegevens, klantmails en API-keys veilig afdekken in screenshots (lokaal in Chrome)</title>
+      <link>https://jamalbadran.github.io/scrubshot/nl/guides/gevoelige-gegevens-en-api-keys-verbergen-in-screenshots/</link>
+      <guid isPermaLink="true">https://jamalbadran.github.io/scrubshot/nl/guides/gevoelige-gegevens-en-api-keys-verbergen-in-screenshots/</guid>
+      <pubDate>Sun, 20 Dec 2026 09:30:00 GMT</pubDate>
+      <description>Waarom lichte blur bij API-keys risico geeft en hoe je klantgegevens en sleutels lokaal in Chrome definitief zwart maakt zonder upload.</description>
+    </item>
+    <item>
       <title>How to Hide API Keys, Tokens, and Secrets in Screenshots Before Posting</title>
       <link>https://jamalbadran.github.io/scrubshot/guides/how-to-hide-api-keys-in-screenshots/</link>
       <guid isPermaLink="true">https://jamalbadran.github.io/scrubshot/guides/how-to-hide-api-keys-in-screenshots/</guid>
@@ -48,11 +55,25 @@
       <description>Pourquoi le flou léger ne protège pas vraiment vos clés API, et comment aplatir un bloc noir opaque en local dans Chrome avant de partager une capture.</description>
     </item>
     <item>
+      <title>Cómo ocultar claves API y correos de clientes en capturas de pantalla en Chrome sin subir archivos</title>
+      <link>https://jamalbadran.github.io/scrubshot/es/guides/ocultar-claves-api-y-correos-en-capturas-chrome/</link>
+      <guid isPermaLink="true">https://jamalbadran.github.io/scrubshot/es/guides/ocultar-claves-api-y-correos-en-capturas-chrome/</guid>
+      <pubDate>Sun, 20 Dec 2026 09:30:00 GMT</pubDate>
+      <description>Por qué el desenfoque suave puede fallar con claves API y cómo tapar datos sensibles con negro sólido en local dentro de Chrome antes de compartir una captura.</description>
+    </item>
+    <item>
       <title>How to Redact Payment Keys, Webhook Secrets, and Customer Data in Bug Reports</title>
       <link>https://jamalbadran.github.io/scrubshot/guides/redact-stripe-keys-and-webhooks-in-bug-reports/</link>
       <guid isPermaLink="true">https://jamalbadran.github.io/scrubshot/guides/redact-stripe-keys-and-webhooks-in-bug-reports/</guid>
       <pubDate>Sun, 20 Dec 2026 09:30:00 GMT</pubDate>
       <description>A quick developer checklist for hiding live payment API keys, webhook signing secrets, and customer emails before attaching screenshots to GitHub Issues, Jira, or Slack.</description>
+    </item>
+    <item>
+      <title>서버 업로드 없이 Chrome에서 스크린샷 API 키와 고객 이메일 안전하게 가리기</title>
+      <link>https://jamalbadran.github.io/scrubshot/ko/guides/screenshot-api-key-email-local-redaction-chrome/</link>
+      <guid isPermaLink="true">https://jamalbadran.github.io/scrubshot/ko/guides/screenshot-api-key-email-local-redaction-chrome/</guid>
+      <pubDate>Sun, 20 Dec 2026 09:30:00 GMT</pubDate>
+      <description>약한 블러 처리가 API 키 보호에 위험한 이유와, 외부 서버로 이미지를 보내지 않고 Chrome 로컬에서 완전 검정 박스로 병합 저장하는 방법을 정리했습니다.</description>
     </item>
     <item>
       <title>スクリーンショットのAPIキーや顧客メールを安全に黒塗りする方法（クラウド送信なし）</title>

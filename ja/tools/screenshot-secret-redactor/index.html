@@ -371,7 +371,7 @@ footer.site-footer { border-top: 1px solid var(--border); padding: 38px 0 46px; 
               <strong style="color:#fff;display:block;margin-bottom:8px;font-size:16px;">Ctrl+Vで貼り付け、画像をドロップ、または「サンプル画面を読み込む」をクリック</strong>
               <span style="font-size:13.5px;">隠したい範囲をドラッグすると、黒塗りやモザイクがPNGピクセルに直接焼き込まれます。</span>
             </div>
-            <canvas id="redact-canvas" style="display:none;max-width:100%;height:auto;cursor:crosshair;border-radius:8px;box-shadow:0 16px 40px rgba(0,0,0,0.5);"></canvas>
+            <canvas id="redact-canvas" style="display:none;max-width:100%;height:auto;cursor:crosshair;touch-action:none;border-radius:8px;box-shadow:0 16px 40px rgba(0,0,0,0.5);"></canvas>
           </div>
           <div id="tool-status" style="margin-top:10px;font-size:13px;color:var(--text-muted);">
             ローカルモード動作中。画像はこのタブの外に送信されません。
@@ -545,24 +545,26 @@ footer.site-footer { border-top: 1px solid var(--border); padding: 38px 0 46px; 
           };
         }
 
-        canvas.addEventListener('mousedown', function (e) {
+        var rtStrings = {"applied":"{n}件の黒塗りをローカル適用しました。","copied":"PNGをクリップボードにコピーしました。","copyFail":"コピーできませんでした。PNG保存を使ってください。"};
+        canvas.addEventListener('pointerdown', function (e) {
           if (!hasImage) return;
+          if (canvas.setPointerCapture) { try { canvas.setPointerCapture(e.pointerId); } catch (_) {} }
           dragging = true;
           startPt = getCanvasPoint(e);
           currentRect = { x: startPt.x, y: startPt.y, w: 0, h: 0, mode: toolMode };
         });
-        window.addEventListener('mousemove', function (e) {
+        window.addEventListener('pointermove', function (e) {
           if (!dragging || !startPt) return;
           var pt = getCanvasPoint(e);
           currentRect = { x: Math.min(startPt.x, pt.x), y: Math.min(startPt.y, pt.y), w: Math.abs(pt.x - startPt.x), h: Math.abs(pt.y - startPt.y), mode: toolMode };
           redraw();
         });
-        window.addEventListener('mouseup', function () {
+        window.addEventListener('pointerup', function () {
           if (!dragging) return;
           dragging = false;
           if (currentRect && currentRect.w > 4 && currentRect.h > 4) {
             boxes.push(currentRect);
-            setStatus(boxes.length + ' box(es) applied locally.');
+            setStatus(rtStrings.applied.replace('{n}', String(boxes.length)));
           }
           currentRect = null;
           redraw();
@@ -599,11 +601,12 @@ footer.site-footer { border-top: 1px solid var(--border); padding: 38px 0 46px; 
           a.click();
         });
         document.getElementById('copy-btn').addEventListener('click', function () {
-          if (!hasImage || !navigator.clipboard || !window.ClipboardItem) return;
+          if (!hasImage) return;
+          if (!navigator.clipboard || !window.ClipboardItem) { setStatus(rtStrings.copyFail); return; }
           canvas.toBlob(function (blob) {
             navigator.clipboard.write([new ClipboardItem({ 'image/png': blob })]).then(function () {
-              setStatus('PNG copied to clipboard.');
-            }).catch(function () {});
+              setStatus(rtStrings.copied);
+            }).catch(function () { setStatus(rtStrings.copyFail); });
           }, 'image/png');
         });
       })();

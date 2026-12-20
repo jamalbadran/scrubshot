@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Comment masquer clés API et e-mails clients sur une capture d&#39;écran sans rien envoyer dans le cloud - ScrubShot</title>
+  <meta name="description" content="Pourquoi le flou léger ne protège pas vraiment vos clés API, et comment aplatir un bloc noir opaque en local dans Chrome avant de partager une capture." />
+  <link rel="canonical" href="https://jamalbadran.github.io/scrubshot/fr/guides/masquer-cles-api-et-emails-capture-ecran-chrome/" />
+  
+  <link rel="icon" type="image/png" href="../../../assets/icon128.png" />
+  <link rel="alternate" type="application/rss+xml" title="ScrubShot Guides" href="https://jamalbadran.github.io/scrubshot/feed.xml" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="ScrubShot" />
+  <meta property="og:title" content="Comment masquer clés API et e-mails clients sur une capture d&#39;écran sans rien envoyer dans le cloud - ScrubShot" />
+  <meta property="og:description" content="Pourquoi le flou léger ne protège pas vraiment vos clés API, et comment aplatir un bloc noir opaque en local dans Chrome avant de partager une capture." />
+  <meta property="og:url" content="https://jamalbadran.github.io/scrubshot/fr/guides/masquer-cles-api-et-emails-capture-ecran-chrome/" />
+  <meta property="og:image" content="https://jamalbadran.github.io/scrubshot/assets/og-cover.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Comment masquer clés API et e-mails clients sur une capture d&#39;écran sans rien envoyer dans le cloud - ScrubShot" />
+  <meta name="twitter:description" content="Pourquoi le flou léger ne protège pas vraiment vos clés API, et comment aplatir un bloc noir opaque en local dans Chrome avant de partager une capture." />
+  <meta name="twitter:image" content="https://jamalbadran.github.io/scrubshot/assets/og-cover.png" />
+  <meta name="theme-color" content="#070912" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","inLanguage":"fr","headline":"Comment masquer clés API et e-mails clients sur une capture d'écran sans rien envoyer dans le cloud","description":"Pourquoi le flou léger ne protège pas vraiment vos clés API, et comment aplatir un bloc noir opaque en local dans Chrome avant de partager une capture.","datePublished":"2026-12-20","dateModified":"2026-12-20","author":{"@type":"Person","name":"Jamal Badran"},"publisher":{"@type":"Organization","name":"ScrubShot"},"mainEntityOfPage":"https://jamalbadran.github.io/scrubshot/fr/guides/masquer-cles-api-et-emails-capture-ecran-chrome/","image":"https://jamalbadran.github.io/scrubshot/assets/og-cover.png"}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"ScrubShot","item":"https://jamalbadran.github.io/scrubshot/fr/"},{"@type":"ListItem","position":2,"name":"Guides","item":"https://jamalbadran.github.io/scrubshot/fr/guides/"},{"@type":"ListItem","position":3,"name":"Comment masquer clés API et e-mails clients sur une capture d'écran sans rien envoyer dans le cloud","item":"https://jamalbadran.github.io/scrubshot/fr/guides/masquer-cles-api-et-emails-capture-ecran-chrome/"}]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Peut-on retrouver du texte sous un bloc noir aplati en PNG ?","acceptedAnswer":{"@type":"Answer","text":"Non. Une fois le rectangle opaque fusionné dans les pixels d'un PNG, WebP ou JPG, les pixels d'origine n'existent plus dans le fichier."}},{"@type":"Question","name":"Y a-t-il un abonnement mensuel pour ScrubShot ?","acceptedAnswer":{"@type":"Answer","text":"Non. Les outils de base sont gratuits et la licence Pro coûte $19 une seule fois via Gumroad."}}]}</script>
+  <style>
+:root {
+  --bg: #070912;
+  --bg-card: #10172a;
+  --border: rgba(148, 163, 184, 0.16);
+  --border-strong: rgba(148, 163, 184, 0.28);
+  --text: #f1f5f9;
+  --text-muted: #94a3b8;
+  --text-soft: #cbd5e1;
+  --emerald: #10b981;
+  --emerald-bright: #34d399;
+  --emerald-dim: rgba(16, 185, 129, 0.14);
+  --indigo: #6366f1;
+  --indigo-bright: #818cf8;
+  --indigo-dim: rgba(99, 102, 241, 0.16);
+  --radius: 16px;
+  --max-w: 1120px;
+  --shadow: 0 24px 64px rgba(0, 0, 0, 0.45);
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, "Hiragino Sans", "Apple SD Gothic Neo", "Noto Sans", sans-serif;
+  background:
+    radial-gradient(900px 480px at 15% -10%, rgba(99, 102, 241, 0.16), transparent 60%),
+    radial-gradient(800px 420px at 88% -6%, rgba(16, 185, 129, 0.14), transparent 58%),
+    var(--bg);
+  color: var(--text);
+  line-height: 1.68;
+  -webkit-font-smoothing: antialiased;
+}
+a { color: inherit; text-decoration: none; }
+img { max-width: 100%; height: auto; display: block; }
+.wrap { max-width: var(--max-w); margin: 0 auto; padding: 0 24px; }
+.narrow { max-width: 780px; margin: 0 auto; padding: 0 24px; }
+
+header.nav {
+  position: sticky; top: 0; z-index: 40;
+  background: rgba(7, 9, 18, 0.86);
+  backdrop-filter: blur(14px);
+  border-bottom: 1px solid var(--border);
+}
+.nav-inner {
+  max-width: var(--max-w); margin: 0 auto; padding: 13px 24px;
+  display: flex; align-items: center; justify-content: space-between; gap: 14px; flex-wrap: wrap;
+}
+.brand {
+  display: inline-flex; align-items: center; gap: 10px;
+  font-weight: 800; font-size: 18px; letter-spacing: -0.02em; color: #fff;
+}
+.brand img { width: 30px; height: 30px; border-radius: 8px; }
+.nav-links { display: flex; align-items: center; gap: 18px; font-size: 14px; color: var(--text-soft); }
+.nav-links a:hover { color: #fff; }
+.nav-right { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.lang-bar {
+  display: inline-flex; align-items: center; gap: 2px;
+  background: rgba(15, 23, 42, 0.85); border: 1px solid var(--border);
+  border-radius: 8px; padding: 3px;
+}
+.lang-bar a {
+  font-size: 11px; font-weight: 700; padding: 4px 7px; border-radius: 5px;
+  color: var(--text-muted); letter-spacing: 0.03em;
+}
+.lang-bar a:hover { color: #fff; }
+.lang-bar a.active { background: var(--indigo-dim); color: #fff; }
+
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  padding: 11px 18px; border-radius: 10px; font-weight: 600; font-size: 14px;
+  border: 1px solid transparent; cursor: pointer; transition: transform .15s ease, background .15s ease, border-color .15s ease;
+  white-space: nowrap;
+}
+.btn:hover { transform: translateY(-1px); }
+.btn-primary {
+  background: linear-gradient(135deg, #10b981, #059669);
+  color: #04130d; font-weight: 700;
+  box-shadow: 0 8px 26px rgba(16, 185, 129, 0.25);
+}
+.btn-primary:hover { background: linear-gradient(135deg, #34d399, #10b981); }
+.btn-secondary {
+  background: rgba(99, 102, 241, 0.14);
+  border-color: rgba(129, 140, 248, 0.36);
+  color: #e0e7ff;
+}
+.btn-secondary:hover { background: rgba(99, 102, 241, 0.24); }
+.btn-ghost {
+  background: rgba(15, 23, 42, 0.7);
+  border-color: var(--border-strong);
+  color: var(--text-soft);
+}
+.btn-ghost:hover { border-color: rgba(255,255,255,0.35); color: #fff; }
+.btn-sm { padding: 7px 13px; font-size: 13px; border-radius: 8px; }
+.btn-lg { padding: 14px 24px; font-size: 15px; border-radius: 12px; }
+
+.pill {
+  display: inline-flex; align-items: center; gap: 8px;
+  padding: 6px 13px; border-radius: 999px;
+  font-size: 12px; font-weight: 700; letter-spacing: 0.02em;
+  background: var(--emerald-dim); border: 1px solid rgba(52, 211, 153, 0.36);
+  color: #6ee7b7;
+}
+.pill-indigo { background: var(--indigo-dim); border-color: rgba(129, 140, 248, 0.38); color: #c7d2fe; }
+.pill-amber { background: rgba(245, 158, 11, 0.12); border-color: rgba(245, 158, 11, 0.38); color: #fcd34d; }
+.dot { width: 8px; height: 8px; border-radius: 50%; background: var(--emerald-bright); display: inline-block; }
+
+.hero { padding: 62px 0 40px; text-align: center; }
+.hero h1 {
+  font-size: clamp(32px, 5vw, 54px);
+  font-weight: 850; line-height: 1.12; letter-spacing: -0.03em;
+  max-width: 820px; margin: 18px auto 18px; color: #fff;
+}
+.hero p.lead {
+  font-size: clamp(16px, 2vw, 18.5px); color: var(--text-muted);
+  max-width: 680px; margin: 0 auto 28px;
+}
+.hero-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-bottom: 18px; }
+.hero-meta {
+  display: flex; flex-wrap: wrap; justify-content: center; gap: 18px;
+  font-size: 13px; color: var(--text-muted); margin-top: 8px;
+}
+
+.maker-banner {
+  margin: 34px auto 0; max-width: 880px; text-align: left;
+  background: linear-gradient(135deg, rgba(16, 185, 129, 0.09), rgba(15, 23, 42, 0.92));
+  border: 1px solid rgba(52, 211, 153, 0.32); border-radius: 18px;
+  padding: 24px 28px;
+}
+.maker-banner h2 { font-size: 20px; font-weight: 750; color: #fff; margin: 8px 0 10px; }
+.maker-banner p { font-size: 15.5px; color: var(--text-soft); margin-bottom: 10px; }
+.maker-banner p.caveat { font-size: 13.5px; color: var(--text-muted); margin-bottom: 0; }
+
+.demo-shell {
+  margin: 40px auto 0; max-width: 960px;
+  background: linear-gradient(180deg, rgba(16, 23, 42, 0.94), rgba(10, 14, 28, 0.96));
+  border: 1px solid var(--border-strong); border-radius: 20px;
+  padding: 20px; box-shadow: var(--shadow); text-align: left;
+}
+.demo-topbar {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+  gap: 12px; padding-bottom: 16px; border-bottom: 1px solid var(--border);
+  margin-bottom: 18px;
+}
+.demo-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.mode-btn {
+  padding: 7px 12px; border-radius: 8px; border: 1px solid var(--border);
+  background: rgba(15, 23, 42, 0.8); color: var(--text-soft); font-size: 12px; font-weight: 600; cursor: pointer;
+}
+.mode-btn.active { background: var(--indigo-dim); border-color: var(--indigo-bright); color: #fff; }
+.mock-window {
+  background: #0b1020; border: 1px solid rgba(148, 163, 184, 0.22);
+  border-radius: 14px; overflow: hidden;
+}
+.mock-chrome {
+  display: flex; align-items: center; gap: 8px; padding: 10px 14px;
+  background: #131b31; border-bottom: 1px solid var(--border);
+}
+.traffic { width: 10px; height: 10px; border-radius: 50%; display: inline-block; }
+.t-red { background: #ef4444; } .t-yel { background: #f59e0b; } .t-grn { background: #10b981; }
+.mock-url {
+  margin-left: 10px; font-size: 12px; color: var(--text-muted);
+  background: rgba(7, 9, 18, 0.6); padding: 3px 12px; border-radius: 6px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+.mock-body {
+  padding: 20px; display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px;
+}
+.mock-card {
+  background: rgba(15, 23, 42, 0.85); border: 1px solid var(--border);
+  border-radius: 12px; padding: 14px 16px;
+}
+.mock-label { font-size: 11px; text-transform: uppercase; letter-spacing: 0.05em; color: var(--text-muted); margin-bottom: 6px; }
+.mock-val {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 13px; color: #e2e8f0; word-break: break-all; display: inline-block;
+  padding: 2px 6px; border-radius: 5px; transition: all .2s ease;
+}
+.secret-tag {
+  display: inline-block; margin-left: 6px; font-size: 10px; font-weight: 700;
+  color: #fda4af; background: rgba(244, 63, 94, 0.14); border: 1px solid rgba(244, 63, 94, 0.3);
+  padding: 1px 6px; border-radius: 4px; vertical-align: middle;
+}
+.redacted-blackout { background: #020617 !important; color: transparent !important; user-select: none; box-shadow: inset 0 0 0 1px rgba(148,163,184,0.22); }
+.redacted-frosted { background: linear-gradient(135deg, rgba(148,163,184,0.34), rgba(99,102,241,0.28)) !important; color: transparent !important; user-select: none; }
+.redacted-mosaic { background: repeating-conic-gradient(#1e293b 0% 25%, #334155 0% 50%) 50% / 10px 10px !important; color: transparent !important; user-select: none; }
+.demo-status {
+  margin-top: 14px; font-size: 13px; color: var(--text-muted);
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;
+}
+
+section.block { padding: 60px 0; }
+.section-head { text-align: center; max-width: 680px; margin: 0 auto 36px; }
+.section-head h2 {
+  font-size: clamp(25px, 3.4vw, 36px); font-weight: 800; letter-spacing: -0.02em;
+  margin-top: 10px; margin-bottom: 10px; color: #fff;
+}
+.section-head p { color: var(--text-muted); font-size: 15.5px; }
+
+.grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 18px; }
+.grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 22px; }
+.card {
+  background: var(--bg-card); border: 1px solid var(--border);
+  border-radius: var(--radius); padding: 24px;
+}
+.card h3 { font-size: 17.5px; font-weight: 700; margin-bottom: 8px; color: #fff; }
+.card p { font-size: 14.5px; color: var(--text-muted); }
+.icon-box {
+  width: 40px; height: 40px; border-radius: 10px;
+  display: inline-flex; align-items: center; justify-content: center;
+  background: var(--indigo-dim); border: 1px solid rgba(129,140,248,0.3);
+  color: #a5b4fc; margin-bottom: 14px;
+}
+
+.shot-card { background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; }
+.shot-card img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; border-bottom: 1px solid var(--border); }
+.shot-caption { padding: 14px 18px; }
+.shot-caption strong { display: block; font-size: 15px; color: #fff; margin-bottom: 3px; }
+.shot-caption span { font-size: 13px; color: var(--text-muted); }
+
+.pricing-card {
+  background: var(--bg-card); border: 1px solid var(--border);
+  border-radius: 20px; padding: 30px; display: flex; flex-direction: column;
+}
+.pricing-card.featured {
+  border-color: rgba(16, 185, 129, 0.55);
+  background: linear-gradient(180deg, rgba(16, 185, 129, 0.08), rgba(16, 23, 42, 0.96) 45%);
+  box-shadow: 0 20px 60px rgba(16, 185, 129, 0.12);
+}
+.price-num { font-size: 40px; font-weight: 850; letter-spacing: -0.03em; margin: 12px 0 4px; color: #fff; }
+.price-sub { font-size: 13px; color: var(--text-muted); margin-bottom: 18px; }
+.check-list { list-style: none; display: grid; gap: 10px; margin-bottom: 24px; font-size: 14.5px; color: var(--text-soft); flex: 1; }
+.check-list li { display: flex; align-items: flex-start; gap: 9px; }
+.check-list li::before { content: "+"; color: var(--emerald-bright); font-weight: 800; flex-shrink: 0; }
+
+.callout {
+  background: linear-gradient(135deg, rgba(99, 102, 241, 0.12), rgba(16, 185, 129, 0.08));
+  border: 1px solid var(--border-strong); border-radius: 20px; padding: 26px 28px;
+}
+.callout h3 { font-size: 19px; margin-bottom: 8px; color: #fff; }
+.callout p { color: var(--text-soft); font-size: 15px; }
+
+.guide-card {
+  background: var(--bg-card); border: 1px solid var(--border);
+  border-radius: var(--radius); padding: 22px; display: flex; flex-direction: column; gap: 10px;
+  transition: border-color .15s ease, transform .15s ease;
+}
+.guide-card:hover { border-color: var(--emerald); transform: translateY(-2px); }
+.guide-meta { font-size: 12px; color: var(--text-muted); display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.guide-card h3 { font-size: 16.5px; line-height: 1.38; color: #fff; }
+.guide-card p { font-size: 14px; color: var(--text-muted); flex: 1; }
+.guide-link { font-size: 13px; font-weight: 700; color: var(--emerald-bright); }
+
+article.prose { padding: 48px 0 64px; }
+.breadcrumb { font-size: 13px; color: var(--text-muted); margin-bottom: 18px; display: flex; flex-wrap: wrap; gap: 8px; }
+.breadcrumb a:hover { color: #fff; }
+article.prose h1 { font-size: clamp(27px, 4vw, 40px); line-height: 1.18; letter-spacing: -0.02em; margin: 14px 0 14px; color: #fff; }
+article.prose .article-lead { font-size: 17.5px; color: var(--text-soft); margin-bottom: 24px; }
+article.prose h2 { font-size: 21px; font-weight: 750; color: #fff; margin: 32px 0 12px; }
+article.prose p { color: var(--text-soft); font-size: 16px; margin-bottom: 14px; }
+article.prose ul { padding-left: 22px; margin-bottom: 16px; display: grid; gap: 8px; color: var(--text-soft); }
+article.prose li { font-size: 15.5px; }
+
+.faq-list { display: grid; gap: 12px; max-width: 820px; margin: 0 auto; }
+details.faq { background: var(--bg-card); border: 1px solid var(--border); border-radius: 12px; padding: 16px 20px; }
+details.faq summary { font-weight: 700; font-size: 15.5px; color: #fff; cursor: pointer; list-style: none; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+details.faq summary::after { content: "+"; color: var(--emerald-bright); font-size: 18px; font-weight: 700; }
+details.faq[open] summary::after { content: "-"; }
+details.faq p { margin-top: 10px; font-size: 14.5px; color: var(--text-muted); }
+
+footer.site-footer { border-top: 1px solid var(--border); padding: 38px 0 46px; margin-top: 48px; color: var(--text-muted); font-size: 13.5px; }
+.footer-grid { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; }
+.footer-links { display: flex; flex-wrap: wrap; gap: 16px; }
+.footer-links a:hover { color: #fff; }
+
+@media (max-width: 860px) {
+  .nav-links { display: none; }
+  .hero { padding-top: 38px; }
+  .demo-shell { padding: 14px; }
+}
+</style>
+</head>
+<body>
+  <header class="nav">
+    <div class="nav-inner">
+      <a class="brand" href="../../../fr/">
+        <img src="../../../assets/icon128.png" alt="ScrubShot icon" width="30" height="30" />
+        <span>ScrubShot</span>
+      </a>
+      <nav class="nav-links" aria-label="Main navigation">
+        <a href="../../../fr/#demo">Démo</a>
+        <a href="../../../fr/#features">Fonctions</a>
+        <a href="../../../fr/#pricing">Tarifs</a>
+        <a href="../../../fr/tools/screenshot-secret-redactor/">Outil gratuit</a>
+        <a href="../../../fr/guides/">Guides</a>
+      </nav>
+      <div class="nav-right">
+        <div class="lang-bar" aria-label="Language"><a href="../../../" title="English">EN</a><a href="../../../de/" title="Deutsch">DE</a><a href="../../../fr/" title="Français" class="active">FR</a><a href="../../../es/" title="Español">ES</a><a href="../../../ja/" title="日本語">JA</a><a href="../../../nl/" title="Nederlands">NL</a><a href="../../../ko/" title="한국어">KO</a></div>
+        <a class="btn btn-secondary btn-sm" href="https://badran40.gumroad.com/l/axwdd" target="_blank" rel="noopener">Pro ($19 une fois)</a>
+        <a class="btn btn-primary btn-sm" href="../../../fr/tools/screenshot-secret-redactor/">Essayer l&#39;outil local</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    
+    <article class="prose">
+      <div class="narrow">
+        <div class="breadcrumb">
+          <a href="../../../fr/">ScrubShot</a> <span>/</span> <a href="../../../fr/guides/">Guides</a> <span>/</span> <span>Confidentialité</span>
+        </div>
+        <span class="pill pill-indigo">Confidentialité · 4 min · 2026-12-20</span>
+        <h1>Comment masquer clés API et e-mails clients sur une capture d&#39;écran sans rien envoyer dans le cloud</h1>
+        <p class="article-lead">Une capture envoyée dans un ticket ou sur X laisse souvent traîner une clé secrète ou un e-mail client dans un coin. Voici une routine locale rapide.</p>
+
+        <h2>Pourquoi le flou gaussien reste risqué sur du texte technique</h2><p>Appliquer un léger flou sur une clé API ou un numéro de carte rassure à l&#39;oeil nu, mais l&#39;algorithme ne détruit pas toute l&#39;information : il mélange les pixels voisins. Sur une police à chasse fixe, il est parfois possible de retrouver des chiffres ou des préfixes connus.</p><p>Pour tout secret réel (clé API, jeton, mot de passe, carte bancaire), la méthode fiable reste un rectangle noir totalement opaque aplati dans l&#39;image PNG ou WebP finale.</p><h2>Les 5 zones à vérifier avant de poster une capture</h2><ul><li>Les clés secrètes et en-têtes Authorization dans Chrome DevTools ou les journaux d&#39;API</li><li>Les adresses e-mail clients, numéros de facture et IBAN dans les tableaux</li><li>Votre propre adresse admin affichée en haut à droite du tableau de bord</li><li>Les domaines internes ou adresses IPv4 dans la barre d&#39;adresse</li><li>Les onglets ouverts et favoris visibles en haut du navigateur</li></ul><h2>Tout faire en local dans son navigateur</h2><p>Envoyer une capture non masquée sur un site web tiers pour cacher une clé revient à exposer la clé au serveur distant. Je suis professeur au lycée et, après les cours, je développe de petits outils Chrome pour améliorer mes revenus. J&#39;ai conçu ScrubShot pour que la capture, Auto-Redact et l&#39;export restent 100 % locaux dans Chrome.</p><p>Pour un besoin ponctuel sans rien installer, l&#39;outil gratuit disponible sur ce site fonctionne entièrement dans votre onglet sans aucun transfert réseau.</p><h2>Limite honnête à garder en tête</h2><p>La détection automatique repère rapidement les formats standards (clés courantes, e-mails, IBAN, cartes, IP), mais ne devinera pas un identifiant maison atypique. Gardez le noir opaque pour les vrais secrets et vérifiez vite les bords de l&#39;image avant l&#39;envoi.</p>
+        <h2>Questions fréquentes</h2><div class="faq-list" style="margin:14px 0 28px;"><details class="faq"><summary>Peut-on retrouver du texte sous un bloc noir aplati en PNG ?</summary><p>Non. Une fois le rectangle opaque fusionné dans les pixels d&#39;un PNG, WebP ou JPG, les pixels d&#39;origine n&#39;existent plus dans le fichier.</p></details><details class="faq"><summary>Y a-t-il un abonnement mensuel pour ScrubShot ?</summary><p>Non. Les outils de base sont gratuits et la licence Pro coûte $19 une seule fois via Gumroad.</p></details></div>
+
+        <div class="callout" style="margin-top:34px;">
+          <h3>Besoin d&#39;une détection automatique en un clic et de cadres propres ?</h3>
+          <p style="margin-bottom:16px;">Cette page suffit pour un masquage manuel rapide. L&#39;extension Chrome ScrubShot ajoute Auto-Redact en un clic, le mode Projecteur, la loupe 2x et la capture page entière. Créé après les cours par un professeur de lycée, $19 une seule fois pour Pro.</p>
+          <div style="display:flex;flex-wrap:wrap;gap:10px;">
+            <a class="btn btn-primary" href="https://badran40.gumroad.com/l/axwdd" target="_blank" rel="noopener">Obtenir ScrubShot Pro ($19 une fois)</a>
+            <a class="btn btn-ghost" href="../../../fr/tools/screenshot-secret-redactor/">Outil gratuit</a>
+          </div>
+        </div>
+
+        <h2 style="margin-top:44px;">Conseils pratiques sur les captures d&#39;écran</h2>
+        <div class="grid-3" style="margin-top:16px;">
+          
+            <a class="guide-card" href="../../../guides/blur-customer-emails-in-saas-screenshots/">
+              <div class="guide-meta"><span>Indie Makers &amp; Social</span><span>·</span><span>4 min read</span></div>
+              <h3>How to Blur Customer Emails and Revenue Numbers in SaaS Dashboard Screenshots</h3>
+              <span class="guide-link">Lire le guide -&gt;</span>
+            </a>
+            <a class="guide-card" href="../../../guides/clean-screenshot-mockups-in-chrome-without-subscriptions/">
+              <div class="guide-meta"><span>Mockups &amp; Export</span><span>·</span><span>4 min read</span></div>
+              <h3>How to Make Clean Screenshot Mockups in Chrome Without Monthly Subscriptions</h3>
+              <span class="guide-link">Lire le guide -&gt;</span>
+            </a>
+            <a class="guide-card" href="../../../guides/full-page-screenshots-without-sticky-headers/">
+              <div class="guide-meta"><span>Chrome Workflow</span><span>·</span><span>4 min read</span></div>
+              <h3>How to Take Full-Page Screenshots in Chrome Without Duplicate Sticky Headers</h3>
+              <span class="guide-link">Lire le guide -&gt;</span>
+            </a>
+        </div>
+      </div>
+    </article>
+  
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-grid">
+      <div>
+        <strong style="color:#fff;">ScrubShot</strong> · Studio local de masquage et de mise en forme de captures pour Chrome, Brave, Edge et Arc.
+      </div>
+      <div class="footer-links">
+        <a href="../../../fr/tools/screenshot-secret-redactor/">Outil local gratuit</a>
+        <a href="../../../fr/guides/">Guides</a>
+        <a href="../../../feed.xml">RSS</a>
+        <a href="https://jamalbadran.github.io/scrubshot-privacy/" target="_blank" rel="noopener">Confidentialité</a>
+        <a href="https://badran40.gumroad.com/l/axwdd" target="_blank" rel="noopener">Pro ($19 une fois)</a>
+        <a href="mailto:jamalbadran.ee@gmail.com">Support</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

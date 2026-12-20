@@ -1,0 +1,619 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kostenloser lokaler Screenshot-Schwärzer (Ohne Upload) - ScrubShot</title>
+  <meta name="description" content="Schwärze API-Keys, Kunden-E-Mails und IBANs direkt im Browser. Kein Server-Upload, dauerhaft ins PNG eingebrannt." />
+  <link rel="canonical" href="https://jamalbadran.github.io/scrubshot/de/tools/screenshot-secret-redactor/" />
+  <link rel="alternate" hreflang="en" href="https://jamalbadran.github.io/scrubshot/tools/screenshot-secret-redactor/" />
+  <link rel="alternate" hreflang="de" href="https://jamalbadran.github.io/scrubshot/de/tools/screenshot-secret-redactor/" />
+  <link rel="alternate" hreflang="fr" href="https://jamalbadran.github.io/scrubshot/fr/tools/screenshot-secret-redactor/" />
+  <link rel="alternate" hreflang="es" href="https://jamalbadran.github.io/scrubshot/es/tools/screenshot-secret-redactor/" />
+  <link rel="alternate" hreflang="ja" href="https://jamalbadran.github.io/scrubshot/ja/tools/screenshot-secret-redactor/" />
+  <link rel="alternate" hreflang="nl" href="https://jamalbadran.github.io/scrubshot/nl/tools/screenshot-secret-redactor/" />
+  <link rel="alternate" hreflang="ko" href="https://jamalbadran.github.io/scrubshot/ko/tools/screenshot-secret-redactor/" />
+  <link rel="alternate" hreflang="x-default" href="https://jamalbadran.github.io/scrubshot/tools/screenshot-secret-redactor/" />
+  <link rel="icon" type="image/png" href="../../../assets/icon128.png" />
+  <link rel="alternate" type="application/rss+xml" title="ScrubShot Guides" href="https://jamalbadran.github.io/scrubshot/feed.xml" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="ScrubShot" />
+  <meta property="og:title" content="Kostenloser lokaler Screenshot-Schwärzer (Ohne Upload) - ScrubShot" />
+  <meta property="og:description" content="Schwärze API-Keys, Kunden-E-Mails und IBANs direkt im Browser. Kein Server-Upload, dauerhaft ins PNG eingebrannt." />
+  <meta property="og:url" content="https://jamalbadran.github.io/scrubshot/de/tools/screenshot-secret-redactor/" />
+  <meta property="og:image" content="https://jamalbadran.github.io/scrubshot/assets/og-cover.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Kostenloser lokaler Screenshot-Schwärzer (Ohne Upload) - ScrubShot" />
+  <meta name="twitter:description" content="Schwärze API-Keys, Kunden-E-Mails und IBANs direkt im Browser. Kein Server-Upload, dauerhaft ins PNG eingebrannt." />
+  <meta name="twitter:image" content="https://jamalbadran.github.io/scrubshot/assets/og-cover.png" />
+  <meta name="theme-color" content="#070912" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Kostenloser lokaler Screenshot-Schwärzer (Ohne Upload) - ScrubShot","inLanguage":"de","applicationCategory":"UtilitiesApplication","operatingSystem":"Any modern browser","description":"Schwärze API-Keys, Kunden-E-Mails und IBANs direkt im Browser. Kein Server-Upload, dauerhaft ins PNG eingebrannt.","url":"https://jamalbadran.github.io/scrubshot/de/tools/screenshot-secret-redactor/","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script>
+  <style>
+:root {
+  --bg: #070912;
+  --bg-card: #10172a;
+  --border: rgba(148, 163, 184, 0.16);
+  --border-strong: rgba(148, 163, 184, 0.28);
+  --text: #f1f5f9;
+  --text-muted: #94a3b8;
+  --text-soft: #cbd5e1;
+  --emerald: #10b981;
+  --emerald-bright: #34d399;
+  --emerald-dim: rgba(16, 185, 129, 0.14);
+  --indigo: #6366f1;
+  --indigo-bright: #818cf8;
+  --indigo-dim: rgba(99, 102, 241, 0.16);
+  --radius: 16px;
+  --max-w: 1120px;
+  --shadow: 0 24px 64px rgba(0, 0, 0, 0.45);
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, "Hiragino Sans", "Apple SD Gothic Neo", "Noto Sans", sans-serif;
+  background:
+    radial-gradient(900px 480px at 15% -10%, rgba(99, 102, 241, 0.16), transparent 60%),
+    radial-gradient(800px 420px at 88% -6%, rgba(16, 185, 129, 0.14), transparent 58%),
+    var(--bg);
+  color: var(--text);
+  line-height: 1.68;
+  -webkit-font-smoothing: antialiased;
+}
+a { color: inherit; text-decoration: none; }
+img { max-width: 100%; height: auto; display: block; }
+.wrap { max-width: var(--max-w); margin: 0 auto; padding: 0 24px; }
+.narrow { max-width: 780px; margin: 0 auto; padding: 0 24px; }
+
+header.nav {
+  position: sticky; top: 0; z-index: 40;
+  background: rgba(7, 9, 18, 0.86);
+  backdrop-filter: blur(14px);
+  border-bottom: 1px solid var(--border);
+}
+.nav-inner {
+  max-width: var(--max-w); margin: 0 auto; padding: 13px 24px;
+  display: flex; align-items: center; justify-content: space-between; gap: 14px; flex-wrap: wrap;
+}
+.brand {
+  display: inline-flex; align-items: center; gap: 10px;
+  font-weight: 800; font-size: 18px; letter-spacing: -0.02em; color: #fff;
+}
+.brand img { width: 30px; height: 30px; border-radius: 8px; }
+.nav-links { display: flex; align-items: center; gap: 18px; font-size: 14px; color: var(--text-soft); }
+.nav-links a:hover { color: #fff; }
+.nav-right { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.lang-bar {
+  display: inline-flex; align-items: center; gap: 2px;
+  background: rgba(15, 23, 42, 0.85); border: 1px solid var(--border);
+  border-radius: 8px; padding: 3px;
+}
+.lang-bar a {
+  font-size: 11px; font-weight: 700; padding: 4px 7px; border-radius: 5px;
+  color: var(--text-muted); letter-spacing: 0.03em;
+}
+.lang-bar a:hover { color: #fff; }
+.lang-bar a.active { background: var(--indigo-dim); color: #fff; }
+
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  padding: 11px 18px; border-radius: 10px; font-weight: 600; font-size: 14px;
+  border: 1px solid transparent; cursor: pointer; transition: transform .15s ease, background .15s ease, border-color .15s ease;
+  white-space: nowrap;
+}
+.btn:hover { transform: translateY(-1px); }
+.btn-primary {
+  background: linear-gradient(135deg, #10b981, #059669);
+  color: #04130d; font-weight: 700;
+  box-shadow: 0 8px 26px rgba(16, 185, 129, 0.25);
+}
+.btn-primary:hover { background: linear-gradient(135deg, #34d399, #10b981); }
+.btn-secondary {
+  background: rgba(99, 102, 241, 0.14);
+  border-color: rgba(129, 140, 248, 0.36);
+  color: #e0e7ff;
+}
+.btn-secondary:hover { background: rgba(99, 102, 241, 0.24); }
+.btn-ghost {
+  background: rgba(15, 23, 42, 0.7);
+  border-color: var(--border-strong);
+  color: var(--text-soft);
+}
+.btn-ghost:hover { border-color: rgba(255,255,255,0.35); color: #fff; }
+.btn-sm { padding: 7px 13px; font-size: 13px; border-radius: 8px; }
+.btn-lg { padding: 14px 24px; font-size: 15px; border-radius: 12px; }
+
+.pill {
+  display: inline-flex; align-items: center; gap: 8px;
+  padding: 6px 13px; border-radius: 999px;
+  font-size: 12px; font-weight: 700; letter-spacing: 0.02em;
+  background: var(--emerald-dim); border: 1px solid rgba(52, 211, 153, 0.36);
+  color: #6ee7b7;
+}
+.pill-indigo { background: var(--indigo-dim); border-color: rgba(129, 140, 248, 0.38); color: #c7d2fe; }
+.pill-amber { background: rgba(245, 158, 11, 0.12); border-color: rgba(245, 158, 11, 0.38); color: #fcd34d; }
+.dot { width: 8px; height: 8px; border-radius: 50%; background: var(--emerald-bright); display: inline-block; }
+
+.hero { padding: 62px 0 40px; text-align: center; }
+.hero h1 {
+  font-size: clamp(32px, 5vw, 54px);
+  font-weight: 850; line-height: 1.12; letter-spacing: -0.03em;
+  max-width: 820px; margin: 18px auto 18px; color: #fff;
+}
+.hero p.lead {
+  font-size: clamp(16px, 2vw, 18.5px); color: var(--text-muted);
+  max-width: 680px; margin: 0 auto 28px;
+}
+.hero-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-bottom: 18px; }
+.hero-meta {
+  display: flex; flex-wrap: wrap; justify-content: center; gap: 18px;
+  font-size: 13px; color: var(--text-muted); margin-top: 8px;
+}
+
+.maker-banner {
+  margin: 34px auto 0; max-width: 880px; text-align: left;
+  background: linear-gradient(135deg, rgba(16, 185, 129, 0.09), rgba(15, 23, 42, 0.92));
+  border: 1px solid rgba(52, 211, 153, 0.32); border-radius: 18px;
+  padding: 24px 28px;
+}
+.maker-banner h2 { font-size: 20px; font-weight: 750; color: #fff; margin: 8px 0 10px; }
+.maker-banner p { font-size: 15.5px; color: var(--text-soft); margin-bottom: 10px; }
+.maker-banner p.caveat { font-size: 13.5px; color: var(--text-muted); margin-bottom: 0; }
+
+.demo-shell {
+  margin: 40px auto 0; max-width: 960px;
+  background: linear-gradient(180deg, rgba(16, 23, 42, 0.94), rgba(10, 14, 28, 0.96));
+  border: 1px solid var(--border-strong); border-radius: 20px;
+  padding: 20px; box-shadow: var(--shadow); text-align: left;
+}
+.demo-topbar {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+  gap: 12px; padding-bottom: 16px; border-bottom: 1px solid var(--border);
+  margin-bottom: 18px;
+}
+.demo-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.mode-btn {
+  padding: 7px 12px; border-radius: 8px; border: 1px solid var(--border);
+  background: rgba(15, 23, 42, 0.8); color: var(--text-soft); font-size: 12px; font-weight: 600; cursor: pointer;
+}
+.mode-btn.active { background: var(--indigo-dim); border-color: var(--indigo-bright); color: #fff; }
+.mock-window {
+  background: #0b1020; border: 1px solid rgba(148, 163, 184, 0.22);
+  border-radius: 14px; overflow: hidden;
+}
+.mock-chrome {
+  display: flex; align-items: center; gap: 8px; padding: 10px 14px;
+  background: #131b31; border-bottom: 1px solid var(--border);
+}
+.traffic { width: 10px; height: 10px; border-radius: 50%; display: inline-block; }
+.t-red { background: #ef4444; } .t-yel { background: #f59e0b; } .t-grn { background: #10b981; }
+.mock-url {
+  margin-left: 10px; font-size: 12px; color: var(--text-muted);
+  background: rgba(7, 9, 18, 0.6); padding: 3px 12px; border-radius: 6px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+.mock-body {
+  padding: 20px; display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px;
+}
+.mock-card {
+  background: rgba(15, 23, 42, 0.85); border: 1px solid var(--border);
+  border-radius: 12px; padding: 14px 16px;
+}
+.mock-label { font-size: 11px; text-transform: uppercase; letter-spacing: 0.05em; color: var(--text-muted); margin-bottom: 6px; }
+.mock-val {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 13px; color: #e2e8f0; word-break: break-all; display: inline-block;
+  padding: 2px 6px; border-radius: 5px; transition: all .2s ease;
+}
+.secret-tag {
+  display: inline-block; margin-left: 6px; font-size: 10px; font-weight: 700;
+  color: #fda4af; background: rgba(244, 63, 94, 0.14); border: 1px solid rgba(244, 63, 94, 0.3);
+  padding: 1px 6px; border-radius: 4px; vertical-align: middle;
+}
+.redacted-blackout { background: #020617 !important; color: transparent !important; user-select: none; box-shadow: inset 0 0 0 1px rgba(148,163,184,0.22); }
+.redacted-frosted { background: linear-gradient(135deg, rgba(148,163,184,0.34), rgba(99,102,241,0.28)) !important; color: transparent !important; user-select: none; }
+.redacted-mosaic { background: repeating-conic-gradient(#1e293b 0% 25%, #334155 0% 50%) 50% / 10px 10px !important; color: transparent !important; user-select: none; }
+.demo-status {
+  margin-top: 14px; font-size: 13px; color: var(--text-muted);
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;
+}
+
+section.block { padding: 60px 0; }
+.section-head { text-align: center; max-width: 680px; margin: 0 auto 36px; }
+.section-head h2 {
+  font-size: clamp(25px, 3.4vw, 36px); font-weight: 800; letter-spacing: -0.02em;
+  margin-top: 10px; margin-bottom: 10px; color: #fff;
+}
+.section-head p { color: var(--text-muted); font-size: 15.5px; }
+
+.grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 18px; }
+.grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 22px; }
+.card {
+  background: var(--bg-card); border: 1px solid var(--border);
+  border-radius: var(--radius); padding: 24px;
+}
+.card h3 { font-size: 17.5px; font-weight: 700; margin-bottom: 8px; color: #fff; }
+.card p { font-size: 14.5px; color: var(--text-muted); }
+.icon-box {
+  width: 40px; height: 40px; border-radius: 10px;
+  display: inline-flex; align-items: center; justify-content: center;
+  background: var(--indigo-dim); border: 1px solid rgba(129,140,248,0.3);
+  color: #a5b4fc; margin-bottom: 14px;
+}
+
+.shot-card { background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; }
+.shot-card img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; border-bottom: 1px solid var(--border); }
+.shot-caption { padding: 14px 18px; }
+.shot-caption strong { display: block; font-size: 15px; color: #fff; margin-bottom: 3px; }
+.shot-caption span { font-size: 13px; color: var(--text-muted); }
+
+.pricing-card {
+  background: var(--bg-card); border: 1px solid var(--border);
+  border-radius: 20px; padding: 30px; display: flex; flex-direction: column;
+}
+.pricing-card.featured {
+  border-color: rgba(16, 185, 129, 0.55);
+  background: linear-gradient(180deg, rgba(16, 185, 129, 0.08), rgba(16, 23, 42, 0.96) 45%);
+  box-shadow: 0 20px 60px rgba(16, 185, 129, 0.12);
+}
+.price-num { font-size: 40px; font-weight: 850; letter-spacing: -0.03em; margin: 12px 0 4px; color: #fff; }
+.price-sub { font-size: 13px; color: var(--text-muted); margin-bottom: 18px; }
+.check-list { list-style: none; display: grid; gap: 10px; margin-bottom: 24px; font-size: 14.5px; color: var(--text-soft); flex: 1; }
+.check-list li { display: flex; align-items: flex-start; gap: 9px; }
+.check-list li::before { content: "+"; color: var(--emerald-bright); font-weight: 800; flex-shrink: 0; }
+
+.callout {
+  background: linear-gradient(135deg, rgba(99, 102, 241, 0.12), rgba(16, 185, 129, 0.08));
+  border: 1px solid var(--border-strong); border-radius: 20px; padding: 26px 28px;
+}
+.callout h3 { font-size: 19px; margin-bottom: 8px; color: #fff; }
+.callout p { color: var(--text-soft); font-size: 15px; }
+
+.guide-card {
+  background: var(--bg-card); border: 1px solid var(--border);
+  border-radius: var(--radius); padding: 22px; display: flex; flex-direction: column; gap: 10px;
+  transition: border-color .15s ease, transform .15s ease;
+}
+.guide-card:hover { border-color: var(--emerald); transform: translateY(-2px); }
+.guide-meta { font-size: 12px; color: var(--text-muted); display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.guide-card h3 { font-size: 16.5px; line-height: 1.38; color: #fff; }
+.guide-card p { font-size: 14px; color: var(--text-muted); flex: 1; }
+.guide-link { font-size: 13px; font-weight: 700; color: var(--emerald-bright); }
+
+article.prose { padding: 48px 0 64px; }
+.breadcrumb { font-size: 13px; color: var(--text-muted); margin-bottom: 18px; display: flex; flex-wrap: wrap; gap: 8px; }
+.breadcrumb a:hover { color: #fff; }
+article.prose h1 { font-size: clamp(27px, 4vw, 40px); line-height: 1.18; letter-spacing: -0.02em; margin: 14px 0 14px; color: #fff; }
+article.prose .article-lead { font-size: 17.5px; color: var(--text-soft); margin-bottom: 24px; }
+article.prose h2 { font-size: 21px; font-weight: 750; color: #fff; margin: 32px 0 12px; }
+article.prose p { color: var(--text-soft); font-size: 16px; margin-bottom: 14px; }
+article.prose ul { padding-left: 22px; margin-bottom: 16px; display: grid; gap: 8px; color: var(--text-soft); }
+article.prose li { font-size: 15.5px; }
+
+.faq-list { display: grid; gap: 12px; max-width: 820px; margin: 0 auto; }
+details.faq { background: var(--bg-card); border: 1px solid var(--border); border-radius: 12px; padding: 16px 20px; }
+details.faq summary { font-weight: 700; font-size: 15.5px; color: #fff; cursor: pointer; list-style: none; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+details.faq summary::after { content: "+"; color: var(--emerald-bright); font-size: 18px; font-weight: 700; }
+details.faq[open] summary::after { content: "-"; }
+details.faq p { margin-top: 10px; font-size: 14.5px; color: var(--text-muted); }
+
+footer.site-footer { border-top: 1px solid var(--border); padding: 38px 0 46px; margin-top: 48px; color: var(--text-muted); font-size: 13.5px; }
+.footer-grid { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; }
+.footer-links { display: flex; flex-wrap: wrap; gap: 16px; }
+.footer-links a:hover { color: #fff; }
+
+@media (max-width: 860px) {
+  .nav-links { display: none; }
+  .hero { padding-top: 38px; }
+  .demo-shell { padding: 14px; }
+}
+</style>
+</head>
+<body>
+  <header class="nav">
+    <div class="nav-inner">
+      <a class="brand" href="../../../de/">
+        <img src="../../../assets/icon128.png" alt="ScrubShot icon" width="30" height="30" />
+        <span>ScrubShot</span>
+      </a>
+      <nav class="nav-links" aria-label="Main navigation">
+        <a href="../../../de/#demo">Demo</a>
+        <a href="../../../de/#features">Funktionen</a>
+        <a href="../../../de/#pricing">Preise</a>
+        <a href="../../../de/tools/screenshot-secret-redactor/">Kostenloses Tool</a>
+        <a href="../../../de/guides/">Anleitungen</a>
+      </nav>
+      <div class="nav-right">
+        <div class="lang-bar" aria-label="Language"><a href="../../../tools/screenshot-secret-redactor/" title="English">EN</a><a href="../../../de/tools/screenshot-secret-redactor/" title="Deutsch" class="active">DE</a><a href="../../../fr/tools/screenshot-secret-redactor/" title="Français">FR</a><a href="../../../es/tools/screenshot-secret-redactor/" title="Español">ES</a><a href="../../../ja/tools/screenshot-secret-redactor/" title="日本語">JA</a><a href="../../../nl/tools/screenshot-secret-redactor/" title="Nederlands">NL</a><a href="../../../ko/tools/screenshot-secret-redactor/" title="한국어">KO</a></div>
+        <a class="btn btn-secondary btn-sm" href="https://badran40.gumroad.com/l/axwdd" target="_blank" rel="noopener">Pro ($19 einmalig)</a>
+        <a class="btn btn-primary btn-sm" href="../../../de/tools/screenshot-secret-redactor/">Lokales Tool testen</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    
+    <section class="block" style="padding-top:42px;">
+      <div class="wrap">
+        <div class="breadcrumb">
+          <a href="../../../de/">ScrubShot</a> <span>/</span> <span>Kostenloser lokaler Screenshot-Schwärzer</span>
+        </div>
+        <span class="pill"><span class="dot"></span> 100 % lokal im Browser · Kein Upload · Kostenlos</span>
+        <h1 style="font-size:clamp(28px,4vw,42px);font-weight:850;letter-spacing:-0.025em;margin:14px 0 10px;color:#fff;">
+          Kostenloser lokaler Screenshot-Schwärzer
+        </h1>
+        <p style="color:var(--text-muted);max-width:740px;margin-bottom:24px;font-size:16px;">
+          Füge einen Screenshot per Strg+V ein oder ziehe ein Bild hier hinein, markiere API-Keys, E-Mails oder IBANs und lade ein sicher eingebranntes PNG herunter. Nichts verlässt dein Gerät.
+        </p>
+
+        <div class="card" style="padding:18px;margin-bottom:24px;">
+          <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px;">
+            <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;">
+              <label class="btn btn-ghost btn-sm" style="cursor:pointer;">
+                Bild wählen
+                <input id="file-input" type="file" accept="image/*" style="display:none;" />
+              </label>
+              <button class="btn btn-secondary btn-sm" id="load-sample-btn" type="button">Beispiel-Dashboard laden</button>
+              <span style="width:1px;height:22px;background:var(--border);margin:0 4px;"></span>
+              <button class="mode-btn active" data-tool="blackout" type="button">Komplett schwarz</button>
+              <button class="mode-btn" data-tool="mosaic" type="button">Grobes Mosaik</button>
+              <button class="mode-btn" data-tool="frosted" type="button">Milchglas</button>
+            </div>
+            <div style="display:flex;flex-wrap:wrap;gap:8px;">
+              <button class="btn btn-ghost btn-sm" id="undo-btn" type="button">Rückgängig</button>
+              <button class="btn btn-ghost btn-sm" id="clear-btn" type="button">Leeren</button>
+              <button class="btn btn-secondary btn-sm" id="copy-btn" type="button">PNG kopieren</button>
+              <button class="btn btn-primary btn-sm" id="download-btn" type="button">PNG speichern</button>
+            </div>
+          </div>
+
+          <div id="stage-wrap" style="position:relative;background:#050811;border:1px dashed var(--border-strong);border-radius:14px;min-height:420px;display:flex;align-items:center;justify-content:center;overflow:auto;padding:12px;">
+            <div id="empty-hint" style="text-align:center;color:var(--text-muted);padding:32px;max-width:600px;">
+              <strong style="color:#fff;display:block;margin-bottom:8px;font-size:16px;">Drücke Strg+V zum Einfügen, ziehe ein Bild hierher oder lade das Beispiel-Dashboard</strong>
+              <span style="font-size:13.5px;">Ziehe mit der Maus über sensible Stellen, um sie fest in das PNG einzubrennen.</span>
+            </div>
+            <canvas id="redact-canvas" style="display:none;max-width:100%;height:auto;cursor:crosshair;border-radius:8px;box-shadow:0 16px 40px rgba(0,0,0,0.5);"></canvas>
+          </div>
+          <div id="tool-status" style="margin-top:10px;font-size:13px;color:var(--text-muted);">
+            Lokaler Modus aktiv. Deine Bilder verlassen diesen Browser-Tab nicht.
+          </div>
+        </div>
+
+        <div class="callout" style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:18px;">
+          <div style="max-width:650px;">
+            <h3>Automatische Erkennung per Klick plus saubere Rahmen?</h3>
+            <p>Diese Seite reicht für schnelles manuelles Schwärzen. Die Chrome-Erweiterung ScrubShot erkennt API-Keys, E-Mails, Karten und IBANs automatisch mit einem Klick und bietet Spotlight, 2x-Lupe und Ganzseiten-Screenshots. Nach der Arbeit gebaut von einem Gymnasiallehrer, einmalig $19 für Pro.</p>
+          </div>
+          <a class="btn btn-primary btn-lg" href="https://badran40.gumroad.com/l/axwdd" target="_blank" rel="noopener">ScrubShot Pro holen ($19 einmalig)</a>
+        </div>
+      </div>
+    </section>
+
+    <script>
+      (function () {
+        var canvas = document.getElementById('redact-canvas');
+        var ctx = canvas.getContext('2d');
+        var emptyHint = document.getElementById('empty-hint');
+        var statusEl = document.getElementById('tool-status');
+        var stageWrap = document.getElementById('stage-wrap');
+        var fileInput = document.getElementById('file-input');
+
+        var baseCanvas = document.createElement('canvas');
+        var baseCtx = baseCanvas.getContext('2d');
+        var boxes = [];
+        var toolMode = 'blackout';
+        var dragging = false;
+        var startPt = null;
+        var currentRect = null;
+        var hasImage = false;
+
+        function setStatus(msg) { statusEl.textContent = msg; }
+
+        function applyBox(targetCtx, srcCanvas, b) {
+          var x = Math.max(0, Math.floor(b.x));
+          var y = Math.max(0, Math.floor(b.y));
+          var w = Math.max(1, Math.floor(b.w));
+          var h = Math.max(1, Math.floor(b.h));
+          if (b.mode === 'blackout') {
+            targetCtx.fillStyle = '#070912';
+            targetCtx.fillRect(x, y, w, h);
+            return;
+          }
+          if (b.mode === 'mosaic') {
+            var block = Math.max(12, Math.round(Math.min(w, h) / 2.2));
+            var sw = Math.max(1, Math.ceil(w / block));
+            var sh = Math.max(1, Math.ceil(h / block));
+            var tmp = document.createElement('canvas');
+            tmp.width = sw; tmp.height = sh;
+            tmp.getContext('2d').drawImage(srcCanvas, x, y, w, h, 0, 0, sw, sh);
+            targetCtx.save();
+            targetCtx.imageSmoothingEnabled = false;
+            targetCtx.drawImage(tmp, 0, 0, sw, sh, x, y, w, h);
+            targetCtx.restore();
+            return;
+          }
+          if (b.mode === 'frosted') {
+            var off = document.createElement('canvas');
+            off.width = w; off.height = h;
+            var octx = off.getContext('2d');
+            octx.filter = 'blur(14px)';
+            octx.drawImage(srcCanvas, x, y, w, h, -10, -10, w + 20, h + 20);
+            targetCtx.save();
+            targetCtx.beginPath();
+            targetCtx.rect(x, y, w, h);
+            targetCtx.clip();
+            targetCtx.drawImage(off, x, y);
+            targetCtx.fillStyle = 'rgba(226, 232, 240, 0.24)';
+            targetCtx.fillRect(x, y, w, h);
+            targetCtx.restore();
+          }
+        }
+
+        function redraw() {
+          if (!hasImage) return;
+          ctx.clearRect(0, 0, canvas.width, canvas.height);
+          ctx.drawImage(baseCanvas, 0, 0);
+          boxes.forEach(function (b) { applyBox(ctx, baseCanvas, b); });
+          if (currentRect && currentRect.w > 2 && currentRect.h > 2) {
+            applyBox(ctx, baseCanvas, currentRect);
+            ctx.strokeStyle = '#34d399';
+            ctx.lineWidth = 2;
+            ctx.setLineDash([6, 4]);
+            ctx.strokeRect(currentRect.x, currentRect.y, currentRect.w, currentRect.h);
+            ctx.setLineDash([]);
+          }
+        }
+
+        function loadFromCanvas(src) {
+          baseCanvas.width = src.width;
+          baseCanvas.height = src.height;
+          baseCtx.clearRect(0, 0, src.width, src.height);
+          baseCtx.drawImage(src, 0, 0);
+          canvas.width = src.width;
+          canvas.height = src.height;
+          boxes = [];
+          hasImage = true;
+          emptyHint.style.display = 'none';
+          canvas.style.display = 'block';
+          redraw();
+          setStatus(src.width + 'x' + src.height + 'px (100% local)');
+        }
+
+        function loadImageFile(file) {
+          if (!file) return;
+          var reader = new FileReader();
+          reader.onload = function (ev) {
+            var img = new Image();
+            img.onload = function () {
+              var tmp = document.createElement('canvas');
+              tmp.width = img.naturalWidth;
+              tmp.height = img.naturalHeight;
+              tmp.getContext('2d').drawImage(img, 0, 0);
+              loadFromCanvas(tmp);
+            };
+            img.src = ev.target.result;
+          };
+          reader.readAsDataURL(file);
+        }
+
+        function drawSampleDashboard() {
+          var tmp = document.createElement('canvas');
+          tmp.width = 960; tmp.height = 540;
+          var c = tmp.getContext('2d');
+          c.fillStyle = '#0f172a'; c.fillRect(0, 0, 960, 540);
+          c.fillStyle = '#1e293b'; c.fillRect(0, 0, 960, 52);
+          ['#ef4444','#f59e0b','#10b981'].forEach(function (col, i) {
+            c.fillStyle = col; c.beginPath(); c.arc(26 + i * 20, 26, 6, 0, Math.PI * 2); c.fill();
+          });
+          c.fillStyle = '#94a3b8'; c.font = '14px monospace';
+          c.fillText('https://dashboard.example-saas.com/api-keys', 100, 31);
+          c.fillStyle = '#ffffff'; c.font = 'bold 24px sans-serif';
+          c.fillText('Production Billing & API Credentials', 36, 100);
+          c.fillStyle = '#94a3b8'; c.font = '14px sans-serif';
+          c.fillText('Drag over any value below to test local Solid Blackout, Heavy Mosaic, or Frosted redaction.', 36, 128);
+
+          var rows = [
+            ['Payment Secret Key (Demo)', ['sk', 'demo', '51Pq89Kx0Lm34Zz9Vm21AbCd'].join('_'), 165],
+            ['Customer Email', 'alex.rivera@northstar-labs.io', 245],
+            ['Corporate Card on File', '4242 4242 4242 8819  ·  Exp 09/28', 325],
+            ['Deploy Token (Demo)', ['tok', 'demo', '8Qm2nP4rV7xL9kT1wZ6cB3yF'].join('_'), 405],
+          ];
+          rows.forEach(function (r) {
+            c.fillStyle = '#162036'; c.fillRect(36, r[2], 888, 64);
+            c.strokeStyle = 'rgba(148,163,184,0.22)'; c.strokeRect(36, r[2], 888, 64);
+            c.fillStyle = '#94a3b8'; c.font = '12px sans-serif'; c.fillText(r[0].toUpperCase(), 54, r[2] + 22);
+            c.fillStyle = '#f8fafc'; c.font = '17px monospace'; c.fillText(r[1], 54, r[2] + 47);
+          });
+          loadFromCanvas(tmp);
+        }
+
+        function getCanvasPoint(e) {
+          var rect = canvas.getBoundingClientRect();
+          return {
+            x: (e.clientX - rect.left) * (canvas.width / rect.width),
+            y: (e.clientY - rect.top) * (canvas.height / rect.height),
+          };
+        }
+
+        canvas.addEventListener('mousedown', function (e) {
+          if (!hasImage) return;
+          dragging = true;
+          startPt = getCanvasPoint(e);
+          currentRect = { x: startPt.x, y: startPt.y, w: 0, h: 0, mode: toolMode };
+        });
+        window.addEventListener('mousemove', function (e) {
+          if (!dragging || !startPt) return;
+          var pt = getCanvasPoint(e);
+          currentRect = { x: Math.min(startPt.x, pt.x), y: Math.min(startPt.y, pt.y), w: Math.abs(pt.x - startPt.x), h: Math.abs(pt.y - startPt.y), mode: toolMode };
+          redraw();
+        });
+        window.addEventListener('mouseup', function () {
+          if (!dragging) return;
+          dragging = false;
+          if (currentRect && currentRect.w > 4 && currentRect.h > 4) {
+            boxes.push(currentRect);
+            setStatus(boxes.length + ' box(es) applied locally.');
+          }
+          currentRect = null;
+          redraw();
+        });
+        document.querySelectorAll('[data-tool]').forEach(function (b) {
+          b.addEventListener('click', function () {
+            document.querySelectorAll('[data-tool]').forEach(function (x) { x.classList.remove('active'); });
+            b.classList.add('active');
+            toolMode = b.getAttribute('data-tool');
+          });
+        });
+        fileInput.addEventListener('change', function (e) {
+          if (e.target.files && e.target.files[0]) loadImageFile(e.target.files[0]);
+        });
+        stageWrap.addEventListener('dragover', function (e) { e.preventDefault(); });
+        stageWrap.addEventListener('drop', function (e) {
+          e.preventDefault();
+          if (e.dataTransfer.files && e.dataTransfer.files[0]) loadImageFile(e.dataTransfer.files[0]);
+        });
+        window.addEventListener('paste', function (e) {
+          var items = (e.clipboardData && e.clipboardData.items) || [];
+          for (var i = 0; i < items.length; i++) {
+            if (items[i].type.indexOf('image/') === 0) { loadImageFile(items[i].getAsFile()); break; }
+          }
+        });
+        document.getElementById('load-sample-btn').addEventListener('click', drawSampleDashboard);
+        document.getElementById('undo-btn').addEventListener('click', function () { if (boxes.length) { boxes.pop(); redraw(); } });
+        document.getElementById('clear-btn').addEventListener('click', function () { boxes = []; redraw(); });
+        document.getElementById('download-btn').addEventListener('click', function () {
+          if (!hasImage) return;
+          var a = document.createElement('a');
+          a.download = 'scrubshot-redacted.png';
+          a.href = canvas.toDataURL('image/png');
+          a.click();
+        });
+        document.getElementById('copy-btn').addEventListener('click', function () {
+          if (!hasImage || !navigator.clipboard || !window.ClipboardItem) return;
+          canvas.toBlob(function (blob) {
+            navigator.clipboard.write([new ClipboardItem({ 'image/png': blob })]).then(function () {
+              setStatus('PNG copied to clipboard.');
+            }).catch(function () {});
+          }, 'image/png');
+        });
+      })();
+    </script>
+  
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-grid">
+      <div>
+        <strong style="color:#fff;">ScrubShot</strong> · Lokales Screenshot-Schwärzungs- und Mockup-Studio für Chrome, Brave, Edge und Arc.
+      </div>
+      <div class="footer-links">
+        <a href="../../../de/tools/screenshot-secret-redactor/">Lokaler Schwärzer</a>
+        <a href="../../../de/guides/">Anleitungen</a>
+        <a href="../../../feed.xml">RSS</a>
+        <a href="https://jamalbadran.github.io/scrubshot-privacy/" target="_blank" rel="noopener">Datenschutz</a>
+        <a href="https://badran40.gumroad.com/l/axwdd" target="_blank" rel="noopener">Pro ($19 einmalig)</a>
+        <a href="mailto:jamalbadran.ee@gmail.com">Kontakt</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

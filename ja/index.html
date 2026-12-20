@@ -1,0 +1,678 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ScrubShot：APIキーやメールを隠して安全にスクショ共有</title>
+  <meta name="description" content="Chrome内でAPIキー・トークン・顧客メールをワンクリックで黒塗りし、きれいに枠付けして書き出し。完全ローカル動作、Pro買い切り$19。" />
+  <link rel="canonical" href="https://jamalbadran.github.io/scrubshot/ja/" />
+  <link rel="alternate" hreflang="en" href="https://jamalbadran.github.io/scrubshot/" />
+  <link rel="alternate" hreflang="de" href="https://jamalbadran.github.io/scrubshot/de/" />
+  <link rel="alternate" hreflang="fr" href="https://jamalbadran.github.io/scrubshot/fr/" />
+  <link rel="alternate" hreflang="es" href="https://jamalbadran.github.io/scrubshot/es/" />
+  <link rel="alternate" hreflang="ja" href="https://jamalbadran.github.io/scrubshot/ja/" />
+  <link rel="alternate" hreflang="nl" href="https://jamalbadran.github.io/scrubshot/nl/" />
+  <link rel="alternate" hreflang="ko" href="https://jamalbadran.github.io/scrubshot/ko/" />
+  <link rel="alternate" hreflang="x-default" href="https://jamalbadran.github.io/scrubshot/" />
+  <link rel="icon" type="image/png" href="../assets/icon128.png" />
+  <link rel="alternate" type="application/rss+xml" title="ScrubShot Guides" href="https://jamalbadran.github.io/scrubshot/feed.xml" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="ScrubShot" />
+  <meta property="og:title" content="ScrubShot：APIキーやメールを隠して安全にスクショ共有" />
+  <meta property="og:description" content="Chrome内でAPIキー・トークン・顧客メールをワンクリックで黒塗りし、きれいに枠付けして書き出し。完全ローカル動作、Pro買い切り$19。" />
+  <meta property="og:url" content="https://jamalbadran.github.io/scrubshot/ja/" />
+  <meta property="og:image" content="https://jamalbadran.github.io/scrubshot/assets/og-cover.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="ScrubShot：APIキーやメールを隠して安全にスクショ共有" />
+  <meta name="twitter:description" content="Chrome内でAPIキー・トークン・顧客メールをワンクリックで黒塗りし、きれいに枠付けして書き出し。完全ローカル動作、Pro買い切り$19。" />
+  <meta name="twitter:image" content="https://jamalbadran.github.io/scrubshot/assets/og-cover.png" />
+  <meta name="theme-color" content="#070912" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"ScrubShot","inLanguage":"ja","applicationCategory":"BrowserApplication","operatingSystem":"Windows, macOS, Linux (Chrome, Brave, Edge, Arc)","description":"Chrome内でAPIキー・トークン・顧客メールをワンクリックで黒塗りし、きれいに枠付けして書き出し。完全ローカル動作、Pro買い切り$19。","url":"https://jamalbadran.github.io/scrubshot/ja/","image":"https://jamalbadran.github.io/scrubshot/assets/01-hero-studio.png","offers":[{"@type":"Offer","name":"Free","price":"0","priceCurrency":"USD"},{"@type":"Offer","name":"ScrubShot Pro","price":"19","priceCurrency":"USD","url":"https://badran40.gumroad.com/l/axwdd"}],"author":{"@type":"Person","name":"Jamal Badran"}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"スクリーンショットは外部サーバーに送信されますか？","acceptedAnswer":{"@type":"Answer","text":"いいえ。撮影、Auto-Redact、編集、書き出しはすべてブラウザ内でローカル処理されます。アカウント登録もアクセス解析もありません。"}},{"@type":"Question","name":"Auto-Redactは何を検出しますか？","acceptedAnswer":{"@type":"Answer","text":"一般的なAPIキーやトークン、メールアドレス、カード番号、IBAN、金額、電話番号、IPv4をローカルで探します。重要なキーには完全黒塗りを使い、公開前に目で確認してください。"}},{"@type":"Question","name":"Pro版は月額課金ですか？","acceptedAnswer":{"@type":"Answer","text":"いいえ。Gumroadでの$19一回払いで、1.x系のアップデートと最大5台のChromeブラウザに対応します。"}},{"@type":"Question","name":"WindowsやLinuxでも使えますか？","acceptedAnswer":{"@type":"Answer","text":"はい。Windows・macOS・LinuxのChrome、Brave、Edge、Arcで動作し、macOS枠とWindows 11枠の両方が入っています。"}},{"@type":"Question","name":"買う前にPro機能を試せますか？","acceptedAnswer":{"@type":"Answer","text":"はい。スタジオ内のライブプレビューで、ご自身の画像にAuto-Redactやルーペを当てて確認してから決められます。"}}]}</script>
+  <style>
+:root {
+  --bg: #070912;
+  --bg-card: #10172a;
+  --border: rgba(148, 163, 184, 0.16);
+  --border-strong: rgba(148, 163, 184, 0.28);
+  --text: #f1f5f9;
+  --text-muted: #94a3b8;
+  --text-soft: #cbd5e1;
+  --emerald: #10b981;
+  --emerald-bright: #34d399;
+  --emerald-dim: rgba(16, 185, 129, 0.14);
+  --indigo: #6366f1;
+  --indigo-bright: #818cf8;
+  --indigo-dim: rgba(99, 102, 241, 0.16);
+  --radius: 16px;
+  --max-w: 1120px;
+  --shadow: 0 24px 64px rgba(0, 0, 0, 0.45);
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, "Hiragino Sans", "Apple SD Gothic Neo", "Noto Sans", sans-serif;
+  background:
+    radial-gradient(900px 480px at 15% -10%, rgba(99, 102, 241, 0.16), transparent 60%),
+    radial-gradient(800px 420px at 88% -6%, rgba(16, 185, 129, 0.14), transparent 58%),
+    var(--bg);
+  color: var(--text);
+  line-height: 1.68;
+  -webkit-font-smoothing: antialiased;
+}
+a { color: inherit; text-decoration: none; }
+img { max-width: 100%; height: auto; display: block; }
+.wrap { max-width: var(--max-w); margin: 0 auto; padding: 0 24px; }
+.narrow { max-width: 780px; margin: 0 auto; padding: 0 24px; }
+
+header.nav {
+  position: sticky; top: 0; z-index: 40;
+  background: rgba(7, 9, 18, 0.86);
+  backdrop-filter: blur(14px);
+  border-bottom: 1px solid var(--border);
+}
+.nav-inner {
+  max-width: var(--max-w); margin: 0 auto; padding: 13px 24px;
+  display: flex; align-items: center; justify-content: space-between; gap: 14px; flex-wrap: wrap;
+}
+.brand {
+  display: inline-flex; align-items: center; gap: 10px;
+  font-weight: 800; font-size: 18px; letter-spacing: -0.02em; color: #fff;
+}
+.brand img { width: 30px; height: 30px; border-radius: 8px; }
+.nav-links { display: flex; align-items: center; gap: 18px; font-size: 14px; color: var(--text-soft); }
+.nav-links a:hover { color: #fff; }
+.nav-right { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.lang-bar {
+  display: inline-flex; align-items: center; gap: 2px;
+  background: rgba(15, 23, 42, 0.85); border: 1px solid var(--border);
+  border-radius: 8px; padding: 3px;
+}
+.lang-bar a {
+  font-size: 11px; font-weight: 700; padding: 4px 7px; border-radius: 5px;
+  color: var(--text-muted); letter-spacing: 0.03em;
+}
+.lang-bar a:hover { color: #fff; }
+.lang-bar a.active { background: var(--indigo-dim); color: #fff; }
+
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  padding: 11px 18px; border-radius: 10px; font-weight: 600; font-size: 14px;
+  border: 1px solid transparent; cursor: pointer; transition: transform .15s ease, background .15s ease, border-color .15s ease;
+  white-space: nowrap;
+}
+.btn:hover { transform: translateY(-1px); }
+.btn-primary {
+  background: linear-gradient(135deg, #10b981, #059669);
+  color: #04130d; font-weight: 700;
+  box-shadow: 0 8px 26px rgba(16, 185, 129, 0.25);
+}
+.btn-primary:hover { background: linear-gradient(135deg, #34d399, #10b981); }
+.btn-secondary {
+  background: rgba(99, 102, 241, 0.14);
+  border-color: rgba(129, 140, 248, 0.36);
+  color: #e0e7ff;
+}
+.btn-secondary:hover { background: rgba(99, 102, 241, 0.24); }
+.btn-ghost {
+  background: rgba(15, 23, 42, 0.7);
+  border-color: var(--border-strong);
+  color: var(--text-soft);
+}
+.btn-ghost:hover { border-color: rgba(255,255,255,0.35); color: #fff; }
+.btn-sm { padding: 7px 13px; font-size: 13px; border-radius: 8px; }
+.btn-lg { padding: 14px 24px; font-size: 15px; border-radius: 12px; }
+
+.pill {
+  display: inline-flex; align-items: center; gap: 8px;
+  padding: 6px 13px; border-radius: 999px;
+  font-size: 12px; font-weight: 700; letter-spacing: 0.02em;
+  background: var(--emerald-dim); border: 1px solid rgba(52, 211, 153, 0.36);
+  color: #6ee7b7;
+}
+.pill-indigo { background: var(--indigo-dim); border-color: rgba(129, 140, 248, 0.38); color: #c7d2fe; }
+.pill-amber { background: rgba(245, 158, 11, 0.12); border-color: rgba(245, 158, 11, 0.38); color: #fcd34d; }
+.dot { width: 8px; height: 8px; border-radius: 50%; background: var(--emerald-bright); display: inline-block; }
+
+.hero { padding: 62px 0 40px; text-align: center; }
+.hero h1 {
+  font-size: clamp(32px, 5vw, 54px);
+  font-weight: 850; line-height: 1.12; letter-spacing: -0.03em;
+  max-width: 820px; margin: 18px auto 18px; color: #fff;
+}
+.hero p.lead {
+  font-size: clamp(16px, 2vw, 18.5px); color: var(--text-muted);
+  max-width: 680px; margin: 0 auto 28px;
+}
+.hero-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-bottom: 18px; }
+.hero-meta {
+  display: flex; flex-wrap: wrap; justify-content: center; gap: 18px;
+  font-size: 13px; color: var(--text-muted); margin-top: 8px;
+}
+
+.maker-banner {
+  margin: 34px auto 0; max-width: 880px; text-align: left;
+  background: linear-gradient(135deg, rgba(16, 185, 129, 0.09), rgba(15, 23, 42, 0.92));
+  border: 1px solid rgba(52, 211, 153, 0.32); border-radius: 18px;
+  padding: 24px 28px;
+}
+.maker-banner h2 { font-size: 20px; font-weight: 750; color: #fff; margin: 8px 0 10px; }
+.maker-banner p { font-size: 15.5px; color: var(--text-soft); margin-bottom: 10px; }
+.maker-banner p.caveat { font-size: 13.5px; color: var(--text-muted); margin-bottom: 0; }
+
+.demo-shell {
+  margin: 40px auto 0; max-width: 960px;
+  background: linear-gradient(180deg, rgba(16, 23, 42, 0.94), rgba(10, 14, 28, 0.96));
+  border: 1px solid var(--border-strong); border-radius: 20px;
+  padding: 20px; box-shadow: var(--shadow); text-align: left;
+}
+.demo-topbar {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+  gap: 12px; padding-bottom: 16px; border-bottom: 1px solid var(--border);
+  margin-bottom: 18px;
+}
+.demo-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.mode-btn {
+  padding: 7px 12px; border-radius: 8px; border: 1px solid var(--border);
+  background: rgba(15, 23, 42, 0.8); color: var(--text-soft); font-size: 12px; font-weight: 600; cursor: pointer;
+}
+.mode-btn.active { background: var(--indigo-dim); border-color: var(--indigo-bright); color: #fff; }
+.mock-window {
+  background: #0b1020; border: 1px solid rgba(148, 163, 184, 0.22);
+  border-radius: 14px; overflow: hidden;
+}
+.mock-chrome {
+  display: flex; align-items: center; gap: 8px; padding: 10px 14px;
+  background: #131b31; border-bottom: 1px solid var(--border);
+}
+.traffic { width: 10px; height: 10px; border-radius: 50%; display: inline-block; }
+.t-red { background: #ef4444; } .t-yel { background: #f59e0b; } .t-grn { background: #10b981; }
+.mock-url {
+  margin-left: 10px; font-size: 12px; color: var(--text-muted);
+  background: rgba(7, 9, 18, 0.6); padding: 3px 12px; border-radius: 6px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+.mock-body {
+  padding: 20px; display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px;
+}
+.mock-card {
+  background: rgba(15, 23, 42, 0.85); border: 1px solid var(--border);
+  border-radius: 12px; padding: 14px 16px;
+}
+.mock-label { font-size: 11px; text-transform: uppercase; letter-spacing: 0.05em; color: var(--text-muted); margin-bottom: 6px; }
+.mock-val {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 13px; color: #e2e8f0; word-break: break-all; display: inline-block;
+  padding: 2px 6px; border-radius: 5px; transition: all .2s ease;
+}
+.secret-tag {
+  display: inline-block; margin-left: 6px; font-size: 10px; font-weight: 700;
+  color: #fda4af; background: rgba(244, 63, 94, 0.14); border: 1px solid rgba(244, 63, 94, 0.3);
+  padding: 1px 6px; border-radius: 4px; vertical-align: middle;
+}
+.redacted-blackout { background: #020617 !important; color: transparent !important; user-select: none; box-shadow: inset 0 0 0 1px rgba(148,163,184,0.22); }
+.redacted-frosted { background: linear-gradient(135deg, rgba(148,163,184,0.34), rgba(99,102,241,0.28)) !important; color: transparent !important; user-select: none; }
+.redacted-mosaic { background: repeating-conic-gradient(#1e293b 0% 25%, #334155 0% 50%) 50% / 10px 10px !important; color: transparent !important; user-select: none; }
+.demo-status {
+  margin-top: 14px; font-size: 13px; color: var(--text-muted);
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;
+}
+
+section.block { padding: 60px 0; }
+.section-head { text-align: center; max-width: 680px; margin: 0 auto 36px; }
+.section-head h2 {
+  font-size: clamp(25px, 3.4vw, 36px); font-weight: 800; letter-spacing: -0.02em;
+  margin-top: 10px; margin-bottom: 10px; color: #fff;
+}
+.section-head p { color: var(--text-muted); font-size: 15.5px; }
+
+.grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 18px; }
+.grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 22px; }
+.card {
+  background: var(--bg-card); border: 1px solid var(--border);
+  border-radius: var(--radius); padding: 24px;
+}
+.card h3 { font-size: 17.5px; font-weight: 700; margin-bottom: 8px; color: #fff; }
+.card p { font-size: 14.5px; color: var(--text-muted); }
+.icon-box {
+  width: 40px; height: 40px; border-radius: 10px;
+  display: inline-flex; align-items: center; justify-content: center;
+  background: var(--indigo-dim); border: 1px solid rgba(129,140,248,0.3);
+  color: #a5b4fc; margin-bottom: 14px;
+}
+
+.shot-card { background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; }
+.shot-card img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; border-bottom: 1px solid var(--border); }
+.shot-caption { padding: 14px 18px; }
+.shot-caption strong { display: block; font-size: 15px; color: #fff; margin-bottom: 3px; }
+.shot-caption span { font-size: 13px; color: var(--text-muted); }
+
+.pricing-card {
+  background: var(--bg-card); border: 1px solid var(--border);
+  border-radius: 20px; padding: 30px; display: flex; flex-direction: column;
+}
+.pricing-card.featured {
+  border-color: rgba(16, 185, 129, 0.55);
+  background: linear-gradient(180deg, rgba(16, 185, 129, 0.08), rgba(16, 23, 42, 0.96) 45%);
+  box-shadow: 0 20px 60px rgba(16, 185, 129, 0.12);
+}
+.price-num { font-size: 40px; font-weight: 850; letter-spacing: -0.03em; margin: 12px 0 4px; color: #fff; }
+.price-sub { font-size: 13px; color: var(--text-muted); margin-bottom: 18px; }
+.check-list { list-style: none; display: grid; gap: 10px; margin-bottom: 24px; font-size: 14.5px; color: var(--text-soft); flex: 1; }
+.check-list li { display: flex; align-items: flex-start; gap: 9px; }
+.check-list li::before { content: "+"; color: var(--emerald-bright); font-weight: 800; flex-shrink: 0; }
+
+.callout {
+  background: linear-gradient(135deg, rgba(99, 102, 241, 0.12), rgba(16, 185, 129, 0.08));
+  border: 1px solid var(--border-strong); border-radius: 20px; padding: 26px 28px;
+}
+.callout h3 { font-size: 19px; margin-bottom: 8px; color: #fff; }
+.callout p { color: var(--text-soft); font-size: 15px; }
+
+.guide-card {
+  background: var(--bg-card); border: 1px solid var(--border);
+  border-radius: var(--radius); padding: 22px; display: flex; flex-direction: column; gap: 10px;
+  transition: border-color .15s ease, transform .15s ease;
+}
+.guide-card:hover { border-color: var(--emerald); transform: translateY(-2px); }
+.guide-meta { font-size: 12px; color: var(--text-muted); display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.guide-card h3 { font-size: 16.5px; line-height: 1.38; color: #fff; }
+.guide-card p { font-size: 14px; color: var(--text-muted); flex: 1; }
+.guide-link { font-size: 13px; font-weight: 700; color: var(--emerald-bright); }
+
+article.prose { padding: 48px 0 64px; }
+.breadcrumb { font-size: 13px; color: var(--text-muted); margin-bottom: 18px; display: flex; flex-wrap: wrap; gap: 8px; }
+.breadcrumb a:hover { color: #fff; }
+article.prose h1 { font-size: clamp(27px, 4vw, 40px); line-height: 1.18; letter-spacing: -0.02em; margin: 14px 0 14px; color: #fff; }
+article.prose .article-lead { font-size: 17.5px; color: var(--text-soft); margin-bottom: 24px; }
+article.prose h2 { font-size: 21px; font-weight: 750; color: #fff; margin: 32px 0 12px; }
+article.prose p { color: var(--text-soft); font-size: 16px; margin-bottom: 14px; }
+article.prose ul { padding-left: 22px; margin-bottom: 16px; display: grid; gap: 8px; color: var(--text-soft); }
+article.prose li { font-size: 15.5px; }
+
+.faq-list { display: grid; gap: 12px; max-width: 820px; margin: 0 auto; }
+details.faq { background: var(--bg-card); border: 1px solid var(--border); border-radius: 12px; padding: 16px 20px; }
+details.faq summary { font-weight: 700; font-size: 15.5px; color: #fff; cursor: pointer; list-style: none; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+details.faq summary::after { content: "+"; color: var(--emerald-bright); font-size: 18px; font-weight: 700; }
+details.faq[open] summary::after { content: "-"; }
+details.faq p { margin-top: 10px; font-size: 14.5px; color: var(--text-muted); }
+
+footer.site-footer { border-top: 1px solid var(--border); padding: 38px 0 46px; margin-top: 48px; color: var(--text-muted); font-size: 13.5px; }
+.footer-grid { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; }
+.footer-links { display: flex; flex-wrap: wrap; gap: 16px; }
+.footer-links a:hover { color: #fff; }
+
+@media (max-width: 860px) {
+  .nav-links { display: none; }
+  .hero { padding-top: 38px; }
+  .demo-shell { padding: 14px; }
+}
+</style>
+</head>
+<body>
+  <header class="nav">
+    <div class="nav-inner">
+      <a class="brand" href="../ja/">
+        <img src="../assets/icon128.png" alt="ScrubShot icon" width="30" height="30" />
+        <span>ScrubShot</span>
+      </a>
+      <nav class="nav-links" aria-label="Main navigation">
+        <a href="../ja/#demo">デモ</a>
+        <a href="../ja/#features">機能</a>
+        <a href="../ja/#pricing">料金</a>
+        <a href="../ja/tools/screenshot-secret-redactor/">無料ツール</a>
+        <a href="../ja/guides/">ガイド</a>
+      </nav>
+      <div class="nav-right">
+        <div class="lang-bar" aria-label="Language"><a href="../" title="English">EN</a><a href="../de/" title="Deutsch">DE</a><a href="../fr/" title="Français">FR</a><a href="../es/" title="Español">ES</a><a href="../ja/" title="日本語" class="active">JA</a><a href="../nl/" title="Nederlands">NL</a><a href="../ko/" title="한국어">KO</a></div>
+        <a class="btn btn-secondary btn-sm" href="https://badran40.gumroad.com/l/axwdd" target="_blank" rel="noopener">Pro（$19買い切り）</a>
+        <a class="btn btn-primary btn-sm" href="../ja/tools/screenshot-secret-redactor/">無料ローカルツールを使う</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    
+    <section class="hero">
+      <div class="wrap">
+        <span class="pill pill-amber"><span class="dot" style="background:#f59e0b;"></span> Chromeウェブストア審査準備中 · ブラウザ完結の無料黒塗りツールを公開中</span>
+        <h1>機密情報を漏らさず、スクショをきれいに共有</h1>
+        <p class="lead">APIキー、トークン、顧客のメールアドレス、カード番号をワンクリックで隠し、Xやバグ報告、ドキュメント向けに整った背景と枠を付けられます。処理はすべてChromeの中で完結します。</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary btn-lg" href="../ja/tools/screenshot-secret-redactor/">無料のローカル黒塗りツールを開く</a>
+          <a class="btn btn-secondary btn-lg" href="https://badran40.gumroad.com/l/axwdd" target="_blank" rel="noopener">Proを購入（$19永久ライセンス）</a>
+       <a class="btn btn-ghost btn-lg" href="mailto:jamalbadran.ee@gmail.com?subject=Notify%20me%20when%20ScrubShot%20is%20live%20on%20Chrome%20Web%20Store&amp;body=Hi%20Jamal%2C%0A%0APlease%20let%20me%20know%20once%20ScrubShot%20is%20live%20on%20the%20Chrome%20Web%20Store.%0A">ストア公開時にメール通知を受け取る</a>
+        </div>
+        <div class="hero-meta">
+          <span>サーバーへの画像送信ゼロ</span><span>·</span><span>Windows・macOS・Linux対応</span><span>·</span><span>基本無料 · Proは$19買い切り（サブスクなし）</span>
+        </div>
+
+        <div class="maker-banner">
+          <span class="pill">開発者より</span>
+          <h2>はじめまして、ジャマルです</h2>
+          <p>日中は高校の教師をしていて、仕事が終わったあとに収入を少しでも増やすため、小さなChrome向けツールを作っています。管理画面のスクリーンショットをバグ報告やSNSに載せるとき、隅にAPIキーや顧客メールが残っていてヒヤッとした経験からScrubShotを作りました。サーバーを持たず、すべて手元のChromeだけで動くので安心です。もし不具合があればメールしてください、私が直します。</p>
+          <p class="caveat">Auto-Redactについての正直な注意点：よくある形式は素早く見つけますが、独自の社内IDまですべて拾えるわけではありません。重要な認証情報には完全な黒塗りを使い、投稿前に必ず目視で軽く確認してください。</p>
+        </div>
+
+        <div class="demo-shell" id="demo">
+          <div class="demo-topbar">
+            <div>
+              <strong style="color:#fff;font-size:15px;">ここでAuto-Redactを試す</strong>
+              <div style="font-size:12.5px;color:var(--text-muted);">ボタンを押すと、ダッシュボード内の機密項目がローカルで隠れる様子を確認できます。</div>
+            </div>
+            <div class="demo-controls">
+              <button class="mode-btn active" data-mode="blackout" data-label="完全黒塗り" type="button">完全黒塗り</button>
+              <button class="mode-btn" data-mode="frosted" data-label="すりガラス" type="button">すりガラス</button>
+              <button class="mode-btn" data-mode="mosaic" data-label="粗いモザイク" type="button">粗いモザイク</button>
+              <button class="btn btn-primary btn-sm" id="toggle-redact-btn" type="button">Auto-Redactを実行</button>
+            </div>
+          </div>
+
+          <div class="mock-window">
+            <div class="mock-chrome">
+              <span class="traffic t-red"></span>
+              <span class="traffic t-yel"></span>
+              <span class="traffic t-grn"></span>
+              <span class="mock-url">https://app.yourproduct.io/settings/billing-keys</span>
+            </div>
+            <div class="mock-body">
+              
+              <div class="mock-card">
+                <div class="mock-label">本番APIキー <span class="secret-tag">API KEY</span></div>
+                <div class="mock-val secret-node">sk_demo_51Nx92Kp0Lm84Qz7Vx</div>
+              </div>
+              <div class="mock-card">
+                <div class="mock-label">顧客メール <span class="secret-tag">EMAIL</span></div>
+                <div class="mock-val secret-node">taro.sato@example-corp.jp</div>
+              </div>
+              <div class="mock-card">
+                <div class="mock-label">登録カード <span class="secret-tag">CARD</span></div>
+                <div class="mock-val secret-node">4242 •••• •••• 8819</div>
+              </div>
+              <div class="mock-card">
+                <div class="mock-label">月間売上 <span class="secret-tag">AMOUNT</span></div>
+                <div class="mock-val secret-node">$14,820.50</div>
+              </div>
+              <div class="mock-card">
+                <div class="mock-label">Webhook IP <span class="secret-tag">IPv4</span></div>
+                <div class="mock-val secret-node">192.168.42.19</div>
+              </div>
+              <div class="mock-card">
+                <div class="mock-label">デプロイトークン <span class="secret-tag">TOKEN</span></div>
+                <div class="mock-val secret-node">ghp_demo_9xK2mP7qR4vL8nT1wZ</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="demo-status">
+            <span id="demo-status-text">サンプル内に6件の機密情報が表示されています。「Auto-Redactを実行」を押してみてください。</span>
+            <a href="../ja/tools/screenshot-secret-redactor/" style="color:var(--emerald-bright);font-weight:700;">自分のスクショをローカルで黒塗りする -&gt;</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="showcase">
+      <div class="wrap">
+        <div class="section-head">
+          <span class="pill pill-indigo">スタジオ画面</span>
+          <h2>撮影・黒塗り・注釈・書き出しを1つのタブで</h2>
+          <p>Chrome拡張機能スタジオの実際の画面です。</p>
+        </div>
+        <div class="grid-2">
+          
+          <div class="shot-card">
+            <img src="../assets/01-hero-studio.png" alt="1タブで完結するスタジオ" loading="lazy" />
+            <div class="shot-caption">
+              <strong>1タブで完結するスタジオ</strong>
+              <span>画面の色に合わせるAuto-Match背景、macOS/Windows 11枠、SNS向けサイズ切替。</span>
+            </div>
+          </div>
+          <div class="shot-card">
+            <img src="../assets/02-auto-redact-before-after.png" alt="ワンクリックAuto-Redact" loading="lazy" />
+            <div class="shot-caption">
+              <strong>ワンクリックAuto-Redact</strong>
+              <span>APIキー、トークン、メール、カード番号、IBAN、電話番号、IPをローカル検出。</span>
+            </div>
+          </div>
+          <div class="shot-card">
+            <img src="../assets/03-annotations-spotlight-zoom.png" alt="スポットライト・2倍ルーペ・矢印" loading="lazy" />
+            <div class="shot-caption">
+              <strong>スポットライト・2倍ルーペ・矢印</strong>
+              <span>小さなUI要素を分かりやすく強調。黒塗り部分は拡大鏡の下でも隠れたままです。</span>
+            </div>
+          </div>
+          <div class="shot-card">
+            <img src="../assets/04-platforms-pricing.png" alt="共有しやすい書き出し" loading="lazy" />
+            <div class="shot-caption">
+              <strong>共有しやすい書き出し</strong>
+              <span>2x/3xのPNG・WebP・JPG保存、またはCtrl+Cですぐコピーできます。</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="features">
+      <div class="wrap">
+        <div class="section-head">
+          <span class="pill">主な機能</span>
+          <h2>毎日のスクショ作業にちょうどいい道具</h2>
+          <p>アカウント登録なし、クラウド送信なし。描いたあとの図形や文字もそのまま修正できます。</p>
+        </div>
+        <div class="grid-3">
+          
+          <div class="card">
+            <div class="icon-box"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg></div>
+            <h3>ワンクリックAuto-Redact</h3>
+            <p>Chrome内でページをローカル走査し、APIキー・トークン・メール・カード・IBAN・金額・電話・IPを検出。生テキストは外部に送りません。</p>
+          </div>
+          <div class="card">
+            <div class="icon-box"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><line x1="7" y1="12" x2="17" y2="12"/></svg></div>
+            <h3>ピクセルに焼き込む安全な隠蔽</h3>
+            <p>完全黒塗り・すりガラス・粗いモザイクから選択。編集中は調整でき、書き出し時に画像へ完全統合します。</p>
+          </div>
+          <div class="card">
+            <div class="icon-box"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg></div>
+            <h3>スポットライト＆2〜3倍ルーペ</h3>
+            <p>周囲を暗く落としたり、小さなボタンや数字を円形ルーペで拡大表示できます。</p>
+          </div>
+          <div class="card">
+            <div class="icon-box"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="18" rx="2"/><line x1="8" y1="7" x2="16" y2="7"/><line x1="8" y1="12" x2="16" y2="12"/><line x1="8" y1="17" x2="13" y2="17"/></svg></div>
+            <h3>固定ヘッダーが重複しない縦長撮影</h3>
+            <p>スクロールごとに固定ナビやチャットボタンを一時非表示にし、継ぎ目のきれいな縦長画像を生成します。</p>
+          </div>
+          <div class="card">
+            <div class="icon-box"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg></div>
+            <h3>あとから直せるベクター注釈</h3>
+            <p>枠の8点リサイズ、矢印の先端ドラッグ、番号バッジ（1, 2, 3）、ダブルクリックでの文字編集に対応。</p>
+          </div>
+          <div class="card">
+            <div class="icon-box"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><line x1="3" y1="9" x2="21" y2="9"/><circle cx="7" cy="6.5" r="0.8" fill="currentColor"/><circle cx="10" cy="6.5" r="0.8" fill="currentColor"/></svg></div>
+            <h3>手早い枠付けとサイズ調整</h3>
+            <p>macOS/Windows 11枠、ブラウザURL枠、3Dチルト、Auto-Match配色、ブランドプリセット保存に対応。</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="pricing">
+      <div class="wrap">
+        <div class="section-head">
+          <span class="pill">料金</span>
+          <h2>基本無料。Proは$19の買い切り。</h2>
+          <p>購入前にスタジオ内のライブプレビューで、自分のスクショに全Pro機能を試せます。</p>
+        </div>
+        <div class="grid-2" style="max-width:880px;margin:0 auto;">
+          <div class="pricing-card">
+            <span class="pill pill-indigo" style="width:fit-content;">無料</span>
+            <div class="price-num">$0</div>
+            <div class="price-sub">アカウント不要 · Chrome内でローカル動作</div>
+            <ul class="check-list">
+              <li>表示領域・単一HTML要素・範囲選択（Alt+Shift+A）・貼り付け（Ctrl+V）に対応</li><li>手動の完全黒塗り・すりガラス・粗いモザイク</li><li>編集できる矢印・枠・テキスト・番号ステップ</li><li>macOS/Windows 11枠、6種類の背景、Auto-Match配色</li><li>X、LinkedIn、Product Hunt、Chromeストア、1:1、4:5、4:3のワンクリックサイズ</li><li>1x PNG書き出し、クリップボードコピー、Pro機能ライブプレビュー</li>
+            </ul>
+            <a class="btn btn-ghost btn-lg" href="../ja/tools/screenshot-secret-redactor/">無料のローカル黒塗りツールを開く</a>
+          </div>
+
+          <div class="pricing-card featured">
+            <span class="pill" style="width:fit-content;">買い切りライセンス</span>
+            <div class="price-num">$19</div>
+            <div class="price-sub">Gumroad経由の一回払い · 最大5台のChromeで利用可能</div>
+            <ul class="check-list">
+              <li>APIキー・トークン・メール・カード・IBAN・金額・電話・IPのワンクリックAuto-Redact</li><li>スポットライト＆黒塗り保護付き2〜3倍ルーペ</li><li>透かし削除＋自分の@ハンドルやサイト名表示</li><li>固定ヘッダーを隠す縦長ページ全体キャプチャ</li><li>PNG・WebP・JPGの2x/3x高解像度書き出し</li><li>追加背景14種、カスタムグラデ・壁紙、ガラス/URL枠、3Dチルト、切り抜き、プリセット保存</li>
+            </ul>
+            <a class="btn btn-primary btn-lg" href="https://badran40.gumroad.com/l/axwdd" target="_blank" rel="noopener">ScrubShot Proを購入（$19買い切り）</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="guides">
+      <div class="wrap">
+        <div class="section-head">
+          <span class="pill pill-indigo">ガイド</span>
+          <h2>スクショの情報漏えいを防ぐ実践メモ</h2>
+          <p>APIキーや顧客メールを誤って公開しないための短いチェックリスト集です。</p>
+        </div>
+        <div class="grid-3">
+          
+    <a class="guide-card" href="../ja/guides/screenshot-api-key-kuro-nuri-chrome-local/">
+      <div class="guide-meta">
+        <span>セキュリティ対策</span>
+        <span>·</span>
+        <span>4分</span>
+      </div>
+      <h3>スクリーンショットのAPIキーや顧客メールを安全に黒塗りする方法（クラウド送信なし）</h3>
+      <p>バグ報告やSNS投稿用の画面キャプチャには、隅にAPIキーや顧客のメールアドレスが写り込みがちです。安全にローカルで隠すコツを紹介します。</p>
+      <span class="guide-link">記事を読む -&gt;</span>
+    </a>
+    <a class="guide-card" href="../guides/blur-customer-emails-in-saas-screenshots/">
+      <div class="guide-meta">
+        <span>Indie Makers &amp; Social</span>
+        <span>·</span>
+        <span>4 min read</span>
+      </div>
+      <h3>How to Blur Customer Emails and Revenue Numbers in SaaS Dashboard Screenshots</h3>
+      <p>Real dashboards earn trust much faster than fake mockups, as long as you don&#39;t accidentally post real customer emails or private payout numbers.</p>
+      <span class="guide-link">記事を読む -&gt;</span>
+    </a>
+    <a class="guide-card" href="../guides/clean-screenshot-mockups-in-chrome-without-subscriptions/">
+      <div class="guide-meta">
+        <span>Mockups &amp; Export</span>
+        <span>·</span>
+        <span>4 min read</span>
+      </div>
+      <h3>How to Make Clean Screenshot Mockups in Chrome Without Monthly Subscriptions</h3>
+      <p>You shouldn&#39;t need a $60 to $120/year subscription or a Mac-only desktop app just to redact an email, add a tidy frame, and post a clean screenshot.</p>
+      <span class="guide-link">記事を読む -&gt;</span>
+    </a>
+    <a class="guide-card" href="../guides/full-page-screenshots-without-sticky-headers/">
+      <div class="guide-meta">
+        <span>Chrome Workflow</span>
+        <span>·</span>
+        <span>4 min read</span>
+      </div>
+      <h3>How to Take Full-Page Screenshots in Chrome Without Duplicate Sticky Headers</h3>
+      <p>Most scrolling screenshot tools stitch frames blindly and stamp the site&#39;s sticky navbar across the image five times. Here is why it happens and how to avoid it.</p>
+      <span class="guide-link">記事を読む -&gt;</span>
+    </a>
+    <a class="guide-card" href="../guides/how-to-hide-api-keys-in-screenshots/">
+      <div class="guide-meta">
+        <span>Security &amp; Redaction</span>
+        <span>·</span>
+        <span>4 min read</span>
+      </div>
+      <h3>How to Hide API Keys, Tokens, and Secrets in Screenshots Before Posting</h3>
+      <p>Most leaked keys show up in the corner of an ordinary dashboard screenshot posted to X, a bug report, or a help article.</p>
+      <span class="guide-link">記事を読む -&gt;</span>
+    </a>
+    <a class="guide-card" href="../guides/redact-stripe-keys-and-webhooks-in-bug-reports/">
+      <div class="guide-meta">
+        <span>Security &amp; Redaction</span>
+        <span>·</span>
+        <span>4 min read</span>
+      </div>
+      <h3>How to Redact Payment Keys, Webhook Secrets, and Customer Data in Bug Reports</h3>
+      <p>Debugging checkout or webhook failures almost always means sharing dashboard and console screenshots. Here is how to keep live keys and customer emails out of them.</p>
+      <span class="guide-link">記事を読む -&gt;</span>
+    </a>
+        </div>
+        <div style="text-align:center;margin-top:26px;">
+          <a class="btn btn-ghost" href="../ja/guides/">すべてのガイドを見る</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="faq">
+      <div class="wrap">
+        <div class="section-head">
+          <span class="pill">よくある質問</span>
+          <h2>FAQ</h2>
+        </div>
+        <div class="faq-list">
+          <details class="faq"><summary>スクリーンショットは外部サーバーに送信されますか？</summary><p>いいえ。撮影、Auto-Redact、編集、書き出しはすべてブラウザ内でローカル処理されます。アカウント登録もアクセス解析もありません。</p></details><details class="faq"><summary>Auto-Redactは何を検出しますか？</summary><p>一般的なAPIキーやトークン、メールアドレス、カード番号、IBAN、金額、電話番号、IPv4をローカルで探します。重要なキーには完全黒塗りを使い、公開前に目で確認してください。</p></details><details class="faq"><summary>Pro版は月額課金ですか？</summary><p>いいえ。Gumroadでの$19一回払いで、1.x系のアップデートと最大5台のChromeブラウザに対応します。</p></details><details class="faq"><summary>WindowsやLinuxでも使えますか？</summary><p>はい。Windows・macOS・LinuxのChrome、Brave、Edge、Arcで動作し、macOS枠とWindows 11枠の両方が入っています。</p></details><details class="faq"><summary>買う前にPro機能を試せますか？</summary><p>はい。スタジオ内のライブプレビューで、ご自身の画像にAuto-Redactやルーペを当てて確認してから決められます。</p></details>
+        </div>
+      </div>
+    </section>
+
+    <script>
+      (function () {
+        var redacted = false;
+        var mode = 'blackout';
+        var modeLabel = "完全黒塗り";
+        var runLabel = "Auto-Redactを実行";
+        var resetLabel = "元に戻す";
+        var statusExposed = "サンプル内に6件の機密情報が表示されています。「Auto-Redactを実行」を押してみてください。";
+        var statusRedactedTpl = "6件をローカルで隠しました（{mode}）。外部送信は0バイトです。";
+        var btn = document.getElementById('toggle-redact-btn');
+        var status = document.getElementById('demo-status-text');
+        var nodes = Array.prototype.slice.call(document.querySelectorAll('.secret-node'));
+        var modeBtns = Array.prototype.slice.call(document.querySelectorAll('.mode-btn'));
+
+        function apply() {
+          nodes.forEach(function (el) {
+            el.classList.remove('redacted-blackout', 'redacted-frosted', 'redacted-mosaic');
+            if (redacted) el.classList.add('redacted-' + mode);
+          });
+          if (redacted) {
+            btn.textContent = resetLabel;
+            status.textContent = statusRedactedTpl.replace('{mode}', modeLabel);
+          } else {
+            btn.textContent = runLabel;
+            status.textContent = statusExposed;
+          }
+        }
+
+        btn.addEventListener('click', function () { redacted = !redacted; apply(); });
+        modeBtns.forEach(function (b) {
+          b.addEventListener('click', function () {
+            modeBtns.forEach(function (x) { x.classList.remove('active'); });
+            b.classList.add('active');
+            mode = b.getAttribute('data-mode') || 'blackout';
+            modeLabel = b.getAttribute('data-label') || mode;
+            if (!redacted) redacted = true;
+            apply();
+          });
+        });
+      })();
+    </script>
+  
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-grid">
+      <div>
+        <strong style="color:#fff;">ScrubShot</strong> · Chrome・Brave・Edge・Arc向けの完全ローカルなスクショ黒塗り＆モックアップスタジオ。
+      </div>
+      <div class="footer-links">
+        <a href="../ja/tools/screenshot-secret-redactor/">無料黒塗りツール</a>
+        <a href="../ja/guides/">ガイド</a>
+        <a href="../feed.xml">RSS</a>
+        <a href="https://jamalbadran.github.io/scrubshot-privacy/" target="_blank" rel="noopener">プライバシーポリシー</a>
+        <a href="https://badran40.gumroad.com/l/axwdd" target="_blank" rel="noopener">Pro（$19買い切り）</a>
+        <a href="mailto:jamalbadran.ee@gmail.com">お問い合わせ</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

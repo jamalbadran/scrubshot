@@ -8,12 +8,12 @@
 [English](https://jamalbadran.github.io/scrubshot/) | [Deutsch](https://jamalbadran.github.io/scrubshot/de/) | [Français](https://jamalbadran.github.io/scrubshot/fr/) | [Español](https://jamalbadran.github.io/scrubshot/es/) | [日本語](https://jamalbadran.github.io/scrubshot/ja/) | [Nederlands](https://jamalbadran.github.io/scrubshot/nl/) | [한국어](https://jamalbadran.github.io/scrubshot/ko/)
 
 ## About the Maker
-I'm Jamal Badran. I teach high school during the day, and after work I build small Chrome tools to improve my income. I made ScrubShot because I kept almost leaking an API key or customer email every time I took a real dashboard screenshot for a bug report or post.
+I'm Jamal Badran. I teach high school during the day, and after work I build small browser tools to improve my income. Screenshots show more than people expect: a customer's email, an invoice total, or an API key sitting in a corner. I wanted one click that covers them before you share, right inside Chrome, so I made ScrubShot.
 
 ## Links
 - **Website & Live Demo:** https://jamalbadran.github.io/scrubshot/
 - **Free Local Browser Redactor (Zero Uploads):** https://jamalbadran.github.io/scrubshot/tools/screenshot-secret-redactor/
-- **Chrome Web Store:** Review in progress (live link coming soon)
+- **Chrome Web Store:** Coming soon
 - **Tell me when it's live:** https://badran40.gumroad.com/subscribe
 - **Privacy Policy:** https://jamalbadran.github.io/scrubshot-privacy/
 

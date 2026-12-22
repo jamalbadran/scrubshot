@@ -14,7 +14,7 @@ I'm Jamal Badran. I teach high school during the day, and after work I build sma
 - **Website & Live Demo:** https://jamalbadran.github.io/scrubshot/
 - **Free Local Browser Redactor (Zero Uploads):** https://jamalbadran.github.io/scrubshot/tools/screenshot-secret-redactor/
 - **Chrome Web Store:** Review in progress (live link coming soon)
-- **ScrubShot Pro ($19 lifetime license):** https://badran40.gumroad.com/l/axwdd
+- **Tell me when it's live:** https://badran40.gumroad.com/subscribe
 - **Privacy Policy:** https://jamalbadran.github.io/scrubshot-privacy/
 
 ## Practical Guides

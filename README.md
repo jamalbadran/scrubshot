@@ -18,6 +18,7 @@ I'm Jamal Badran. I teach high school during the day, and after work I build sma
 - **Privacy Policy:** https://jamalbadran.github.io/scrubshot-privacy/
 
 ## Practical Guides
+- [Why You Should Never Upload Internal Dashboard Screenshots to Cloud Editor Websites](https://jamalbadran.github.io/scrubshot/guides/why-local-only-screenshot-tools-matter-for-privacy/)
 - [API-Schlüssel und Kunden-E-Mails in Screenshots sicher schwärzen (ohne Cloud-Upload)](https://jamalbadran.github.io/scrubshot/de/guides/api-schluessel-in-screenshots-sicher-schwaerzen/)
 - [How to Blur Customer Emails and Revenue Numbers in SaaS Dashboard Screenshots](https://jamalbadran.github.io/scrubshot/guides/blur-customer-emails-in-saas-screenshots/)
 - [How to Make Clean Screenshot Mockups in Chrome Without Monthly Subscriptions](https://jamalbadran.github.io/scrubshot/guides/clean-screenshot-mockups-in-chrome-without-subscriptions/)
@@ -27,7 +28,6 @@ I'm Jamal Badran. I teach high school during the day, and after work I build sma
 - [Comment masquer clés API et e-mails clients sur une capture d'écran sans rien envoyer dans le cloud](https://jamalbadran.github.io/scrubshot/fr/guides/masquer-cles-api-et-emails-capture-ecran-chrome/)
 - [Cómo ocultar claves API y correos de clientes en capturas de pantalla en Chrome sin subir archivos](https://jamalbadran.github.io/scrubshot/es/guides/ocultar-claves-api-y-correos-en-capturas-chrome/)
 - [How to Redact Payment Keys, Webhook Secrets, and Customer Data in Bug Reports](https://jamalbadran.github.io/scrubshot/guides/redact-stripe-keys-and-webhooks-in-bug-reports/)
-- [서버 업로드 없이 Chrome에서 스크린샷 API 키와 고객 이메일 안전하게 가리기](https://jamalbadran.github.io/scrubshot/ko/guides/screenshot-api-key-email-local-redaction-chrome/)
 
 ---
 Support: jamalbadran.ee@gmail.com

@@ -6,6 +6,13 @@
     <description>Hide customer emails, card numbers, and API keys in one click, then put the screenshot on a clean background. 100% local in Chrome, $19 once.</description>
     <language>en-us</language>
     <item>
+      <title>Why You Should Never Upload Internal Dashboard Screenshots to Cloud Editor Websites</title>
+      <link>https://jamalbadran.github.io/scrubshot/guides/why-local-only-screenshot-tools-matter-for-privacy/</link>
+      <guid isPermaLink="true">https://jamalbadran.github.io/scrubshot/guides/why-local-only-screenshot-tools-matter-for-privacy/</guid>
+      <pubDate>Tue, 22 Dec 2026 09:30:00 GMT</pubDate>
+      <description>Uploading an unredacted dashboard screenshot to a cloud editor sends customer emails, billing figures, and session data to a third-party server before you even draw a black box.</description>
+    </item>
+    <item>
       <title>API-Schlüssel und Kunden-E-Mails in Screenshots sicher schwärzen (ohne Cloud-Upload)</title>
       <link>https://jamalbadran.github.io/scrubshot/de/guides/api-schluessel-in-screenshots-sicher-schwaerzen/</link>
       <guid isPermaLink="true">https://jamalbadran.github.io/scrubshot/de/guides/api-schluessel-in-screenshots-sicher-schwaerzen/</guid>
